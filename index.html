@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STOVE LEAGUE GM ― あなたの補強で、球団の未来を変えろ。―</title>
+  <title>STOVE LEAGUE GM ― 実在NPB選手搭載・球団編成シミュレーション ―</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -26,12 +26,7 @@
       --info: #38bdf8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Noto Sans JP', 'Inter', sans-serif;
       background-color: var(--bg-base);
@@ -40,89 +35,39 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+    .num { font-family: 'Inter', 'Noto Sans JP', sans-serif; font-variant-numeric: tabular-nums; }
 
-    .num {
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg-base); }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-    /* Buttons & Inputs */
     button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: 6px;
-      font-weight: 700;
-      transition: all 0.15s ease;
+      font-family: inherit; cursor: pointer; border: none; border-radius: 6px;
+      font-weight: 700; transition: all 0.15s ease;
     }
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      padding: 10px 18px;
-      font-size: 0.9rem;
-    }
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.12);
-      transform: translateY(-1px);
-    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: var(--accent-text); padding: 10px 18px; font-size: 0.9rem; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
     .btn-secondary {
-      background: var(--bg-card-hover);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      background: var(--bg-card-hover); color: var(--text-main);
+      border: 1px solid var(--border-color); padding: 8px 14px; font-size: 0.85rem;
     }
-    .btn-secondary:hover:not(:disabled) {
-      background: #283548;
-    }
+    .btn-secondary:hover:not(:disabled) { background: #283548; }
     .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 6px 12px;
-      font-size: 0.8rem;
+      background: rgba(239, 68, 68, 0.18); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 12px; font-size: 0.8rem;
     }
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.3);
-    }
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.78rem;
-    }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     select, input[type="text"], input[type="number"], textarea {
-      background: #0f172a;
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-size: 0.88rem;
+      background: #0f172a; color: var(--text-main); border: 1px solid var(--border-color);
+      border-radius: 6px; padding: 8px 12px; font-family: inherit; font-size: 0.88rem;
     }
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 
-    /* Badges & Ranks */
     .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
     }
     .badge-central { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
     .badge-pacific { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
@@ -140,414 +85,164 @@
     .rank-E { color: #64748b; font-weight: 600; }
 
     /* Team Selection Screen */
-    #team-select-screen {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 40px 20px 60px;
-    }
-    .hero-header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
+    #team-select-screen { max-width: 1240px; margin: 0 auto; padding: 36px 20px 60px; }
+    .hero-header { text-align: center; margin-bottom: 28px; }
     .hero-tag {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #60a5fa;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
+      display: inline-block; background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa;
+      padding: 4px 14px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; letter-spacing: 0.08em; margin-bottom: 10px;
     }
     .hero-title {
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
+      font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; letter-spacing: 0.04em;
       background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
     }
-    .hero-sub {
-      color: var(--text-sub);
-      font-size: 1.05rem;
-      font-weight: 500;
+    .hero-sub { color: var(--text-sub); font-size: 1.02rem; font-weight: 500; }
+
+    .mode-selector-box {
+      max-width: 760px; margin: 20px auto 0; background: var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;
     }
+    .mode-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 640px) { .mode-options { grid-template-columns: 1fr; } }
+    .mode-card {
+      background: #0f172a; border: 2px solid var(--border-color); border-radius: 8px;
+      padding: 12px 14px; text-align: left; cursor: pointer; transition: all 0.15s;
+    }
+    .mode-card.active { border-color: #3b82f6; background: rgba(59, 130, 246, 0.14); }
+    .mode-card-title { font-weight: 800; font-size: 0.92rem; color: #fff; margin-bottom: 4px; }
+    .mode-card-desc { font-size: 0.78rem; color: var(--text-sub); }
+
     .league-section-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin: 24px 0 14px;
-      padding-left: 12px;
-      border-left: 4px solid var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-size: 1.1rem; font-weight: 800; margin: 24px 0 14px; padding-left: 12px;
+      border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 10px;
     }
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
-    }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
     .team-select-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 18px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      position: relative;
-      overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 18px; cursor: pointer; transition: all 0.2s ease; position: relative; overflow: hidden;
     }
     .team-select-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--card-accent, #3b82f6);
+      transform: translateY(-3px); border-color: var(--card-accent, #3b82f6);
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
     }
     .team-select-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
       background: var(--card-accent, #3b82f6);
     }
 
     /* Main App Layout */
-    #app-container {
-      display: none;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* Top Status Bar */
+    #app-container { display: none; flex-direction: column; min-height: 100vh; }
     .topbar {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-color);
+      position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 20px rgba(0,0,0,0.35);
     }
-    .topbar-accent-line {
-      height: 4px;
-      background: var(--accent);
-      width: 100%;
-    }
+    .topbar-accent-line { height: 4px; background: var(--accent); width: 100%; }
     .topbar-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1440px; margin: 0 auto; padding: 10px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .club-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .club-brand { display: flex; align-items: center; gap: 12px; }
     .club-emblem {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--accent-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 1.2rem;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      width: 42px; height: 42px; border-radius: 10px; background: var(--accent);
+      color: var(--accent-text); display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.4);
     }
-    .club-name {
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-    .club-meta {
-      font-size: 0.76rem;
-      color: var(--text-sub);
-    }
-    .status-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .club-name { font-size: 1.15rem; font-weight: 900; }
+    .club-meta { font-size: 0.76rem; color: var(--text-sub); }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .stat-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 6px 12px;
-      border-radius: 8px;
-      min-width: 112px;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      padding: 6px 12px; border-radius: 8px; min-width: 112px;
     }
-    .stat-pill-label {
-      font-size: 0.68rem;
-      color: var(--text-sub);
-      display: block;
-    }
-    .stat-pill-val {
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
+    .stat-pill-label { font-size: 0.68rem; color: var(--text-sub); display: block; }
+    .stat-pill-val { font-size: 0.95rem; font-weight: 800; }
 
-    /* Navigation */
-    .nav-bar {
-      background: #0d1322;
-      border-bottom: 1px solid var(--border-color);
-      overflow-x: auto;
-    }
-    .nav-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      gap: 4px;
-    }
+    .nav-bar { background: #0d1322; border-bottom: 1px solid var(--border-color); overflow-x: auto; }
+    .nav-inner { max-width: 1440px; margin: 0 auto; padding: 0 20px; display: flex; gap: 4px; }
     .nav-btn {
-      background: transparent;
-      color: var(--text-sub);
-      padding: 12px 16px;
-      border-radius: 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border-bottom: 3px solid transparent;
-      white-space: nowrap;
+      background: transparent; color: var(--text-sub); padding: 12px 16px; border-radius: 0;
+      font-size: 0.88rem; font-weight: 700; border-bottom: 3px solid transparent; white-space: nowrap;
     }
-    .nav-btn:hover {
-      color: var(--text-main);
-      background: rgba(255,255,255,0.03);
-    }
-    .nav-btn.active {
-      color: #ffffff;
-      border-bottom-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .nav-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.03); }
+    .nav-btn.active { color: #ffffff; border-bottom-color: var(--accent); background: var(--accent-soft); }
 
-    /* Main Content */
-    .main-content {
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 22px 20px 60px;
-      flex: 1;
-    }
+    .main-content { max-width: 1440px; width: 100%; margin: 0 auto; padding: 22px 20px 60px; flex: 1; }
 
-    /* Grid & Cards */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    @media (max-width: 1024px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1024px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 18px;
-    }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; }
     .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color);
     }
-    .card-title {
-      font-size: 1rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .card-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .card-title::before {
-      content: "";
-      width: 4px;
-      height: 16px;
-      background: var(--accent);
-      border-radius: 2px;
-      display: inline-block;
+      content: ""; width: 4px; height: 16px; background: var(--accent); border-radius: 2px; display: inline-block;
     }
 
-    /* Progress / Stat Bars */
-    .bar-row {
-      margin-bottom: 10px;
-    }
-    .bar-label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      margin-bottom: 4px;
-    }
-    .bar-track {
-      height: 8px;
-      background: #0f172a;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 4px;
-      transition: width 0.3s ease;
-    }
+    .bar-row { margin-bottom: 10px; }
+    .bar-label-row { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.3s ease; }
 
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-      text-align: left;
-    }
+    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border-color); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
     th {
-      background: #0f172a;
-      color: var(--text-sub);
-      font-weight: 700;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-color);
-      white-space: nowrap;
-      user-select: none;
+      background: #0f172a; color: var(--text-sub); font-weight: 700; padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color); white-space: nowrap; user-select: none;
     }
-    th.sortable { cursor: pointer; }
-    th.sortable:hover { color: #ffffff; }
-    td {
-      padding: 9px 12px;
-      border-bottom: 1px solid rgba(38, 50, 72, 0.6);
-      white-space: nowrap;
-    }
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.03);
-    }
-    tr.selected-row td {
-      background: var(--accent-soft);
-    }
+    td { padding: 9px 12px; border-bottom: 1px solid rgba(38, 50, 72, 0.6); white-space: nowrap; }
+    tr:hover td { background: rgba(255, 255, 255, 0.03); }
+    tr.selected-row td { background: var(--accent-soft); }
 
-    /* Position Map */
-    .pos-map {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 10px;
-    }
+    .pos-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 10px; }
     .pos-box {
-      background: #0f172a;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
+      background: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; text-align: center;
     }
-    .pos-box.weak {
-      border-color: rgba(239, 68, 68, 0.6);
-      background: rgba(239, 68, 68, 0.08);
-    }
-    .pos-box.strong {
-      border-color: rgba(16, 185, 129, 0.5);
-    }
+    .pos-box.weak { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.08); }
+    .pos-box.strong { border-color: rgba(16, 185, 129, 0.5); }
 
-    /* News Feed */
     .news-item {
-      padding: 10px 12px;
-      border-left: 3px solid var(--accent);
-      background: #0f172a;
-      border-radius: 0 6px 6px 0;
-      margin-bottom: 8px;
+      padding: 10px 12px; border-left: 3px solid var(--accent); background: #0f172a;
+      border-radius: 0 6px 6px 0; margin-bottom: 8px;
     }
-    .news-date {
-      font-size: 0.72rem;
-      color: var(--text-sub);
-      margin-bottom: 2px;
-    }
-    .news-headline {
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
+    .news-date { font-size: 0.72rem; color: var(--text-sub); margin-bottom: 2px; }
+    .news-headline { font-size: 0.88rem; font-weight: 700; }
 
-    /* GM Comment Box */
     .gm-box {
-      background: #0f172a;
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 16px;
-      margin-top: 14px;
+      background: #0f172a; border: 1px solid var(--border-color); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 16px; margin-top: 14px;
     }
     .gm-header {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
+      font-size: 0.78rem; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;
+      display: flex; justify-content: space-between;
     }
-    .gm-quote {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.6;
-    }
+    .gm-quote { font-size: 0.96rem; font-weight: 600; color: #ffffff; line-height: 1.6; }
 
-    /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 17, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.82);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+      max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
     }
 
-    /* Toast */
-    #toast-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
     .toast {
-      background: #1e293b;
-      color: #fff;
-      border-left: 4px solid var(--accent);
-      padding: 12px 16px;
-      border-radius: 6px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      font-size: 0.86rem;
-      font-weight: 600;
-      animation: slideIn 0.2s ease;
+      background: #1e293b; color: #fff; border-left: 4px solid var(--accent);
+      padding: 12px 16px; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      font-size: 0.86rem; font-weight: 600; animation: slideIn 0.2s ease;
     }
-    @keyframes slideIn {
-      from { transform: translateX(30px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
+    @keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
   </style>
 </head>
 <body>
@@ -555,12 +250,26 @@
   <!-- 1. TEAM SELECTION SCREEN -->
   <div id="team-select-screen">
     <div class="hero-header">
-      <div class="hero-tag">2026 OFF-SEASON EDITION // NPB FRONT OFFICE SIMULATOR</div>
+      <div class="hero-tag">REAL NPB ROSTER EDITION // 12球団実名選手データ搭載</div>
       <h1 class="hero-title">STOVE LEAGUE GM</h1>
-      <p class="hero-sub">― あなたの補強で、球団の未来を変えろ。―</p>
-      <div style="margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-        <button id="btn-continue-save" class="btn-primary" style="display:none;" onclick="loadFromLocalStorage()">前回のセーブデータから再開</button>
-        <button class="btn-secondary" onclick="openImportModal()">JSON選手データ / セーブ読込</button>
+      <p class="hero-sub">― 実在NPB選手で挑む、本格プロ野球球団編成シミュレーション ―</p>
+
+      <div class="mode-selector-box">
+        <div style="font-size:0.84rem; font-weight:800; color:#e2e8f0;">選手配置モードを選択してから、下の12球団をクリックしてください</div>
+        <div class="mode-options">
+          <div id="mode-real" class="mode-card active" onclick="selectRosterMode('real')">
+            <div class="mode-card-title">🏟️ リアル所属モード（2026球団別）</div>
+            <div class="mode-card-desc">実在のNPB12球団の実際の所属メンバーでスタートします。現実の弱点補強や大型トレードを楽しめます。</div>
+          </div>
+          <div id="mode-shuffle" class="mode-card" onclick="selectRosterMode('shuffle')">
+            <div class="mode-card-title">🎲 全選手ランダム12球団振り分け</div>
+            <div class="mode-card-desc">サイト搭載のNPB全選手を毎回シャッフルし、ポジションバランスを保って12球団に再分配します。</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button id="btn-continue-save" class="btn-primary btn-sm" style="display:none;" onclick="loadFromLocalStorage()">前回のセーブデータから再開</button>
+          <button class="btn-secondary btn-sm" onclick="openDataModal()">セーブデータ管理</button>
+        </div>
       </div>
     </div>
 
@@ -630,7 +339,7 @@
     <main id="main-view" class="main-content"></main>
   </div>
 
-  <!-- PLAYER DETAIL / GENERIC MODAL -->
+  <!-- MODAL -->
   <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div id="modal-panel" class="modal-panel"></div>
   </div>
@@ -640,13 +349,13 @@
 <script>
 /**
  * ============================================================================
- * STOVE LEAGUE GM - Core Data & Engine (2026 Off-Season Edition)
+ * STOVE LEAGUE GM - Built-in NPB Real Players Database & Game Engine
  * ============================================================================
  */
 
 const TEAMS_MASTER = [
-  { id: 'G',  name: '東京ジャイアンツ', short: '巨人', league: 'Central', color: '#f97316', budget: 140000, policy: '大型補強・常勝軍団', status: 'contender', needs: ['SP', 'OF', 'RP'], fanBase: 82, boardTrust: 75, desc: '豊富な資金力を背景に積極的な補強を展開。優勝が絶対義務の常勝軍団。' },
-  { id: 'T',  name: '阪神タイガース',   short: '阪神', league: 'Central', color: '#eab308', budget: 110000, policy: '投手王国・バランス重視', status: 'contender', needs: ['SS', '3B', 'OF'], fanBase: 88, boardTrust: 80, desc: '鉄壁の投手陣と熱狂的ファンを持つ人気球団。内野の得点力向上が鍵。' },
+  { id: 'G',  name: '読売ジャイアンツ', short: '巨人', league: 'Central', color: '#f97316', budget: 140000, policy: '大型補強・常勝軍団', status: 'contender', needs: ['SP', 'OF', 'RP'], fanBase: 82, boardTrust: 75, desc: '豊富な資金力を背景に積極的な補強を展開。優勝が絶対義務の常勝軍団。' },
+  { id: 'T',  name: '阪神タイガース',   short: '阪神', league: 'Central', color: '#eab308', budget: 110000, policy: '投手王国・バランス重視', status: 'contender', needs: ['SS', '2B', 'OF'], fanBase: 88, boardTrust: 80, desc: '鉄壁の投手陣と熱狂的ファンを持つ人気球団。内野の得点力向上が鍵。' },
   { id: 'DB', name: '横浜DeNAベイスターズ', short: 'DeNA', league: 'Central', color: '#2563eb', budget: 95000, policy: '強力打線・先発強化', status: 'contender', needs: ['SP', 'RP', 'C'], fanBase: 76, boardTrust: 74, desc: 'リーグ屈指の打力を誇るが、先発ローテーションの厚みが課題。' },
   { id: 'C',  name: '広島東洋カープ',   short: '広島', league: 'Central', color: '#dc2626', budget: 65000, policy: '育成重視・機動力野球', status: 'balanced', needs: ['1B', '3B', 'OF'], fanBase: 80, boardTrust: 78, desc: '生え抜き育成と堅守が伝統。長打力を補う大砲候補の獲得がテーマ。' },
   { id: 'S',  name: '東京ヤクルトスワローズ', short: 'ヤクルト', league: 'Central', color: '#10b981', budget: 75000, policy: '打撃特化・投手再建', status: 'rebuilding', needs: ['SP', 'RP', '2B'], fanBase: 72, boardTrust: 70, desc: '強力打線を擁する一方、投手陣の防御率改善が最優先事項。' },
@@ -661,27 +370,248 @@ const TEAMS_MASTER = [
 ];
 
 const POSITIONS = ['SP', 'RP', 'C', '1B', '2B', '3B', 'SS', 'OF'];
-const POS_NAMES = {
-  SP: '先発', RP: '救援', C: '捕手', '1B': '一塁', '2B': '二塁', '3B': '三塁', SS: '遊撃', OF: '外野'
-};
+const POS_NAMES = { SP: '先発', RP: '救援', C: '捕手', '1B': '一塁', '2B': '二塁', '3B': '三塁', SS: '遊撃', OF: '外野' };
 
-// 架空選手名生成用マスター（実在選手の無断・不確実データ捏造を避けつつ、後からJSONで一括差し替え可能）
-const LAST_NAMES = ['佐藤','鈴木','高橋','田中','伊藤','渡辺','山本','中村','小林','加藤','吉田','山田','佐々木','山口','松本','井上','木村','林','斎藤','清水','山崎','森','池田','橋本','阿部','石川','山下','中島','石井','小川','前田','岡田','長谷川','藤田','後藤','近藤','村上','遠藤','青木','坂本','斉藤','福田','太田','西村','藤井','金子','和田','中山','石田','上田','森田','原','柴田','酒井','工藤','横山','宮崎','宮本','内田','高木','安藤','谷口','大野','丸山','今井','河野','藤本','村田','武田','上野','杉山','増田','平野','大塚','千葉','久保','松井','小島','渡部','桜井','野口','松尾','菊地','佐野','杉本','新井','浜田','菅原','市川','小松','高野','水野','吉川','山内','西田','菊池','西川','北村','安部','中川'];
-const FIRST_NAMES = ['翔太','拓海','健太','大輔','直樹','雄大','亮','翼','陸','蓮','陽翔','悠真','湊','朝陽','樹','大和','颯太','悠斗','陽太','律','駿','啓介','哲也','誠','剛','隆','慎吾','和也','達也','智也','裕太','康平','純平','大地','海斗','竜也','涼太','晃','修平','圭佑','秀樹','正人','浩二','英樹','博之','克己','俊介','光一','将司','勇気'];
-const FOREIGN_FIRST = ['タイラー','ブランドン','ホセ','カルロス','ルイス','マイケル','ライアン','エリック','ディラン','マット','トレバー','クリス','アレックス','ケビン','ジェイソン','ダスティン','ブライアン','ジョシュ','ミゲル','ラファエル'];
-const FOREIGN_LAST = ['ミラー','ロドリゲス','マルチネス','スミス','ジョンソン','ブラウン','デイビス','ガルシア','ヘルナンデス','ロペス','ウィルソン','アンダーソン','トーマス','テイラー','ムーア','ジャクソン','ホワイト','ハリス','クラーク','ウォーカー'];
+/**
+ * サイト内蔵 NPB実在選手マスターデータ (全12球団 計312名)
+ * [球団ID, 選手名, メイン守備, 年齢, 総合力, 将来性, 年俸(万), 外国人(1/0), 投打]
+ */
+const NPB_REAL_ROSTER_RAW = [
+  // === 読売ジャイアンツ (G) ===
+  ['G','戸郷 翔征','SP',26,86,90,32000,0,'右投右打'], ['G','山﨑 伊織','SP',28,83,86,16000,0,'右投左打'],
+  ['G','井上 温大','SP',25,78,85,7500,0,'左投左打'],  ['G','赤星 優志','SP',27,73,78,5200,0,'右投右打'],
+  ['G','田中 将大','SP',38,71,71,16000,0,'右投右打'], ['G','西舘 勇陽','SP',24,72,84,4800,0,'右投右打'],
+  ['G','大勢','RP',27,87,90,22000,0,'右投右打'],      ['G','R.マルティネス','RP',30,91,91,65000,1,'右投左打'],
+  ['G','バルドナード','RP',33,79,79,18000,1,'左投左打'],['G','高梨 雄平','RP',34,74,74,11000,0,'左投左打'],
+  ['G','船迫 大雅','RP',30,75,77,6800,0,'右投左打'],  ['G','中川 皓太','RP',32,74,74,9000,0,'左投左打'],
+  ['G','甲斐 拓也','C',34,80,80,30000,0,'右投右打'],  ['G','大城 卓三','C',33,76,76,14000,0,'右投左打'],
+  ['G','岸田 行倫','C',30,72,75,5500,0,'右投右打'],   ['G','リチャード','1B',27,71,78,3800,0,'右投右打'],
+  ['G','増田 陸','1B',26,66,75,2400,0,'右投右打'],    ['G','吉川 尚輝','2B',31,83,84,21000,0,'右投左打'],
+  ['G','浦田 俊輔','2B',24,64,79,1600,0,'右投左打'],  ['G','坂本 勇人','3B',37,77,77,40000,0,'右投右打'],
+  ['G','石塚 裕惺','3B',20,63,88,1200,0,'右投右打'],  ['G','泉口 友汰','SS',27,81,84,9500,0,'右投左打'],
+  ['G','門脇 誠','SS',25,74,81,5800,0,'右投左打'],    ['G','丸 佳浩','OF',37,79,79,28000,0,'右投左打'],
+  ['G','松本 剛','OF',33,76,76,13000,0,'右投右打'],   ['G','萩尾 匡也','OF',25,68,78,2800,0,'右投右打'],
 
-// 状態オブジェクト
+  // === 阪神タイガース (T) ===
+  ['T','才木 浩人','SP',28,87,90,24000,0,'右投右打'], ['T','村上 頌樹','SP',28,85,88,20000,0,'右投左打'],
+  ['T','髙橋 遥人','SP',31,86,87,15000,0,'左投左打'], ['T','大竹 耕太郎','SP',31,79,80,11000,0,'左投左打'],
+  ['T','伊藤 将司','SP',30,75,77,12000,0,'左投左打'], ['T','門別 啓人','SP',22,68,85,2200,0,'左投左打'],
+  ['T','岩崎 優','RP',35,83,83,24000,0,'左投左打'],   ['T','桐敷 拓馬','RP',27,82,85,12000,0,'左投左打'],
+  ['T','石井 大智','RP',29,80,82,9500,0,'右投右打'],  ['T','及川 雅貴','RP',25,75,83,5200,0,'左投左打'],
+  ['T','湯浅 京己','RP',27,76,81,6500,0,'右投右打'],  ['T','工藤 泰成','RP',25,73,82,3200,0,'右投左打'],
+  ['T','坂本 誠志郎','C',33,77,77,12000,0,'右投右打'],['T','梅野 隆太郎','C',35,73,73,14000,0,'右投右打'],
+  ['T','伏見 寅威','C',36,70,70,9000,0,'右投右打'],   ['T','大山 悠輔','1B',31,83,84,34000,0,'右投右打'],
+  ['T','立石 正広','1B',23,67,87,1800,0,'右投右打'],  ['T','中野 拓夢','2B',30,81,82,18000,0,'右投左打'],
+  ['T','髙寺 望夢','2B',24,65,77,2000,0,'右投左打'],  ['T','佐藤 輝明','3B',27,89,92,32000,0,'右投左打'],
+  ['T','糸原 健斗','3B',34,68,68,6500,0,'右投左打'],  ['T','木浪 聖也','SS',32,74,75,8500,0,'右投左打'],
+  ['T','小幡 竜平','SS',26,72,79,4800,0,'右投左打'],  ['T','近本 光司','OF',32,87,87,36000,0,'左投左打'],
+  ['T','森下 翔太','OF',26,86,91,18000,0,'右投右打'], ['T','前川 右京','OF',23,74,85,4500,0,'左投左打'],
+
+  // === 横浜DeNAベイスターズ (DB) ===
+  ['DB','東 克樹','SP',31,87,88,26000,0,'左投左打'],   ['DB','J.デュプランティエ','SP',32,79,80,18000,1,'右投左打'],
+  ['DB','大貫 晋一','SP',32,76,77,11000,0,'右投右打'], ['DB','石田 裕太郎','SP',24,74,83,4200,0,'右投右打'],
+  ['DB','竹田 祐','SP',27,72,80,3500,0,'右投右打'],   ['DB','小園 健太','SP',23,66,84,2200,0,'右投右打'],
+  ['DB','森原 康平','RP',34,80,80,13000,0,'右投左打'], ['DB','伊勢 大夢','RP',28,79,81,10500,0,'右投右打'],
+  ['DB','入江 大生','RP',28,77,81,6500,0,'右投右打'],  ['DB','山﨑 康晃','RP',34,74,74,25000,0,'右投右打'],
+  ['DB','坂本 裕哉','RP',29,73,76,5500,0,'左投左打'],  ['DB','中川 颯','RP',28,72,76,4500,0,'右投左打'],
+  ['DB','山本 祐大','C',28,81,84,11000,0,'右投右打'],  ['DB','戸柱 恭孝','C',36,70,70,7500,0,'右投左打'],
+  ['DB','松尾 汐恩','C',22,69,88,2800,0,'右投右打'],   ['DB','オースティン','1B',35,84,84,35000,1,'右投右打'],
+  ['DB','佐野 恵太','1B',32,80,81,22000,0,'右投左打'], ['DB','牧 秀悟','2B',28,89,91,32000,0,'右投右打'],
+  ['DB','林 琢真','2B',26,68,76,3200,0,'右投左打'],    ['DB','宮﨑 敏郎','3B',37,83,83,26000,0,'右投右打'],
+  ['DB','井上 絢登','3B',26,66,76,2200,0,'右投左打'],  ['DB','森 敬斗','SS',24,74,83,4800,0,'右投左打'],
+  ['DB','京田 陽太','SS',32,70,71,7500,0,'右投左打'],  ['DB','桑原 将志','OF',33,77,77,14000,0,'右投右打'],
+  ['DB','梶原 昂希','OF',27,76,82,5800,0,'右投左打'],  ['DB','度会 隆輝','OF',24,74,85,4800,0,'右投左打'],
+
+  // === 広島東洋カープ (C) ===
+  ['C','森下 暢仁','SP',29,85,87,22000,0,'右投右打'],  ['C','床田 寛樹','SP',31,84,85,19000,0,'左投左打'],
+  ['C','大瀬良 大地','SP',35,78,78,20000,0,'右投右打'],['C','玉村 昇悟','SP',25,74,81,4600,0,'左投左打'],
+  ['C','常廣 羽也斗','SP',25,71,84,3400,0,'右投右打'], ['C','斉藤 優汰','SP',22,64,84,1500,0,'右投左打'],
+  ['C','栗林 良吏','RP',30,85,86,21000,0,'右投右打'],  ['C','森浦 大輔','RP',28,78,81,8200,0,'左投左打'],
+  ['C','島内 颯太郎','RP',30,78,80,9500,0,'右投右打'], ['C','ハーン','RP',32,77,77,12000,1,'左投左打'],
+  ['C','黒原 拓未','RP',27,75,80,5400,0,'左投左打'],   ['C','益田 武尚','RP',28,70,75,3200,0,'右投右打'],
+  ['C','坂倉 将吾','C',28,83,86,18000,0,'右投左打'],   ['C','會澤 翼','C',38,69,69,11000,0,'右投右打'],
+  ['C','石原 貴規','C',28,67,73,3200,0,'右投右打'],    ['C','E.モンテロ','1B',28,75,79,13000,1,'右投右打'],
+  ['C','堂林 翔太','1B',35,71,71,7500,0,'右投右打'],   ['C','菊池 涼介','2B',36,76,76,22000,0,'右投右打'],
+  ['C','羽月 隆太郎','2B',26,70,76,3400,0,'右投左打'], ['C','小園 海斗','3B',26,84,88,15000,0,'右投左打'],
+  ['C','佐々木 泰','3B',24,68,83,2400,0,'右投右打'],   ['C','矢野 雅哉','SS',28,79,82,8500,0,'右投左打'],
+  ['C','二俣 翔一','SS',24,67,78,2200,0,'右投右打'],   ['C','S.ファビアン','OF',28,77,80,14000,1,'右投右打'],
+  ['C','末包 昇大','OF',30,76,78,6800,0,'右投右打'],   ['C','秋山 翔吾','OF',38,75,75,18000,0,'右投左打'],
+
+  // === 東京ヤクルトスワローズ (S) ===
+  ['S','吉村 貢司郎','SP',28,80,84,9200,0,'右投右打'], ['S','高橋 奎二','SP',29,77,80,9500,0,'左投左打'],
+  ['S','奥川 恭伸','SP',25,76,86,6200,0,'右投右打'],   ['S','小川 泰弘','SP',36,74,74,14000,0,'右投右打'],
+  ['S','中村 優斗','SP',23,72,86,3200,0,'右投左打'],   ['S','山野 太一','SP',27,70,76,3800,0,'左投左打'],
+  ['S','大西 広樹','RP',29,79,81,8500,0,'右投右打'],   ['S','木澤 尚文','RP',28,76,79,7200,0,'右投右打'],
+  ['S','清水 昇','RP',30,75,77,11000,0,'右投左打'],    ['S','石山 泰稚','RP',38,74,74,13000,0,'右投右打'],
+  ['S','荘司 宏太','RP',26,73,81,3400,0,'左投左打'],   ['S','星 知弥','RP',32,71,73,4800,0,'右投右打'],
+  ['S','中村 悠平','C',36,76,76,17000,0,'右投右打'],   ['S','古賀 優大','C',28,72,77,4600,0,'右投右打'],
+  ['S','松本 直樹','C',33,68,69,3800,0,'右投右打'],    ['S','オスナ','1B',34,81,81,28000,1,'右投右打'],
+  ['S','L.セデーニョ','1B',28,76,79,14000,1,'右投右打'],['S','山田 哲人','2B',34,79,79,45000,0,'右投右打'],
+  ['S','武岡 龍世','2B',25,68,77,3200,0,'右投左打'],   ['S','村上 宗隆','3B',26,91,94,60000,0,'右投左打'],
+  ['S','赤羽 由紘','3B',26,67,75,2600,0,'右投右打'],   ['S','長岡 秀樹','SS',25,83,87,12000,0,'右投左打'],
+  ['S','伊藤 琉偉','SS',24,65,76,1800,0,'右投右打'],   ['S','サンタナ','OF',34,83,83,30000,1,'右投右打'],
+  ['S','塩見 泰隆','OF',33,77,78,13000,0,'右投右打'],  ['S','丸山 和郁','OF',27,71,77,4200,0,'左投左打'],
+
+  // === 中日ドラゴンズ (D) ===
+  ['D','髙橋 宏斗','SP',24,89,94,18000,0,'右投右打'],  ['D','小笠原 慎之介','SP',29,79,81,13000,0,'左投左打'],
+  ['D','柳 裕也','SP',32,78,79,15000,0,'右投右打'],    ['D','大野 雄大','SP',38,74,74,16000,0,'左投左打'],
+  ['D','金丸 夢斗','SP',23,76,90,3600,0,'左投左打'],   ['D','松葉 貴大','SP',36,72,72,7000,0,'左投左打'],
+  ['D','松山 晋也','RP',26,84,88,9500,0,'右投右打'],   ['D','清水 達也','RP',27,81,84,11000,0,'右投右打'],
+  ['D','藤嶋 健人','RP',28,77,79,8500,0,'右投右打'],   ['D','橋本 侑樹','RP',28,75,79,4800,0,'左投左打'],
+  ['D','勝野 昌慶','RP',29,74,76,5800,0,'右投右打'],   ['D','A.アブレウ','RP',31,76,77,12000,1,'右投右打'],
+  ['D','木下 拓哉','C',35,74,74,9500,0,'右投右打'],    ['D','宇佐見 真吾','C',33,71,72,6200,0,'右投左打'],
+  ['D','石橋 康太','C',26,68,76,2800,0,'右投右打'],    ['D','M.サノー','1B',33,77,77,16000,1,'右投右打'],
+  ['D','石川 昂弥','1B',25,74,84,5400,0,'右投右打'],   ['D','田中 幹也','2B',26,76,81,5200,0,'右投右打'],
+  ['D','福永 裕基','2B',30,75,78,5600,0,'右投右打'],   ['D','高橋 周平','3B',32,72,73,8000,0,'右投左打'],
+  ['D','森 駿太','3B',20,63,85,1200,0,'右投左打'],     ['D','村松 開人','SS',25,75,82,5400,0,'右投左打'],
+  ['D','土田 龍空','SS',24,69,78,3200,0,'右投左打'],   ['D','細川 成也','OF',28,84,87,15000,0,'右投右打'],
+  ['D','岡林 勇希','OF',24,82,87,13000,0,'右投左打'],  ['D','上林 誠知','OF',31,73,74,6000,0,'右投左打'],
+
+  // === 福岡ソフトバンクホークス (H) ===
+  ['H','L.モイネロ','SP',31,91,92,45000,1,'左投左打'], ['H','有原 航平','SP',34,85,85,40000,0,'右投右打'],
+  ['H','スチュワートJr.','SP',27,81,85,22000,1,'右投右打'],['H','大津 亮介','SP',27,78,82,7500,0,'右投左打'],
+  ['H','東浜 巨','SP',36,74,74,14000,0,'右投右打'],   ['H','前田 悠伍','SP',21,75,92,3800,0,'左投左打'],
+  ['H','オスナ','RP',31,87,88,55000,1,'右投右打'],     ['H','松本 裕樹','RP',30,83,85,15000,0,'右投左打'],
+  ['H','ヘルナンデス','RP',29,81,83,16000,1,'左投左打'],['H','藤井 皓哉','RP',30,79,80,12000,0,'右投左打'],
+  ['H','杉山 一樹','RP',29,78,81,7200,0,'右投右打'],   ['H','津森 宥紀','RP',28,75,78,8500,0,'右投右打'],
+  ['H','海野 隆司','C',29,72,76,4200,0,'右投右打'],    ['H','嶺井 博希','C',35,69,69,7500,0,'右投右打'],
+  ['H','渡邉 陸','C',26,67,75,2400,0,'右投左打'],     ['H','山川 穂高','1B',35,84,84,38000,0,'右投右打'],
+  ['H','正木 智也','1B',27,76,82,5800,0,'右投右打'],   ['H','牧原 大成','2B',34,78,78,13000,0,'右投左打'],
+  ['H','広瀬 隆太','2B',25,69,80,2600,0,'右投右打'],   ['H','栗原 陵矢','3B',30,88,90,26000,0,'右投左打'],
+  ['H','井上 朋也','3B',23,66,81,2000,0,'右投右打'],   ['H','今宮 健太','SS',35,79,79,28000,0,'右投右打'],
+  ['H','川瀬 晃','SS',29,71,74,5200,0,'右投左打'],     ['H','近藤 健介','OF',33,92,92,55000,0,'右投左打'],
+  ['H','柳田 悠岐','OF',38,85,85,48000,0,'右投左打'],  ['H','周東 佑京','OF',30,81,82,14000,0,'右投左打'],
+
+  // === 北海道日本ハムファイターズ (F) ===
+  ['F','伊藤 大海','SP',29,88,91,26000,0,'右投左打'],  ['F','山﨑 福也','SP',34,81,81,25000,0,'左投左打'],
+  ['F','加藤 貴之','SP',34,80,80,24000,0,'左投左打'],  ['F','北山 亘基','SP',27,82,86,9500,0,'右投右打'],
+  ['F','金村 尚真','SP',26,77,83,6200,0,'右投右打'],   ['F','達 孝太','SP',22,72,88,2600,0,'右投右打'],
+  ['F','田中 正義','RP',32,81,82,11000,0,'右投右打'],  ['F','河野 竜生','RP',28,78,80,8800,0,'左投左打'],
+  ['F','池田 隆英','RP',32,75,76,6500,0,'右投右打'],   ['F','杉浦 稔大','RP',34,74,74,7800,0,'右投右打'],
+  ['F','宮西 尚生','RP',41,73,73,9000,0,'左投左打'],   ['F','柳川 大晟','RP',23,74,85,2800,0,'右投右打'],
+  ['F','田宮 裕涼','C',26,78,84,6500,0,'右投左打'],    ['F','郡司 裕也','C',29,77,80,7500,0,'右投右打'],
+  ['F','伏見 寅威','C',36,69,69,6500,0,'右投右打'],    ['F','F.レイエス','1B',31,87,88,32000,1,'右投右打'],
+  ['F','清宮 幸太郎','1B',27,80,86,9500,0,'右投左打'], ['F','上川畑 大悟','2B',29,74,76,6200,0,'右投左打'],
+  ['F','石井 一成','2B',32,71,72,5800,0,'右投左打'],   ['F','野村 佑希','3B',26,76,83,6800,0,'右投右打'],
+  ['F','有薗 直輝','3B',23,66,81,1800,0,'右投右打'],   ['F','水野 達稀','SS',26,76,82,5400,0,'右投左打'],
+  ['F','奈良間 大己','SS',26,69,75,2800,0,'右投右打'], ['F','万波 中正','OF',26,84,89,16000,0,'右投右打'],
+  ['F','水谷 瞬','OF',25,79,85,6800,0,'右投右打'],     ['F','五十幡 亮汰','OF',28,73,76,4200,0,'右投左打'],
+
+  // === 千葉ロッテマリーンズ (M) ===
+  ['M','佐々木 朗希','SP',25,90,95,22000,0,'右投右打'],['M','小島 和哉','SP',30,82,84,18000,0,'左投左打'],
+  ['M','種市 篤暉','SP',28,81,85,14000,0,'右投右打'],  ['M','西野 勇士','SP',35,76,76,12000,0,'右投右打'],
+  ['M','唐川 侑己','SP',37,71,71,7500,0,'右投右打'],   ['M','田中 晴也','SP',22,70,87,2200,0,'右投左打'],
+  ['M','益田 直也','RP',37,79,79,20000,0,'右投右打'],  ['M','鈴木 昭汰','RP',28,81,84,9200,0,'左投左打'],
+  ['M','横山 陸人','RP',25,77,83,6200,0,'右投右打'],   ['M','澤村 拓一','RP',38,73,73,13000,0,'右投右打'],
+  ['M','坂本 光士郎','RP',32,72,73,5400,0,'左投左打'], ['M','菊地 吏玖','RP',26,70,79,2800,0,'右投左打'],
+  ['M','佐藤 都志也','C',28,81,84,11000,0,'右投左打'], ['M','田村 龍弘','C',32,71,72,7500,0,'右投右打'],
+  ['M','寺地 隆成','C',21,67,85,1500,0,'右投左打'],    ['M','ソト','1B',37,81,81,26000,1,'右投右打'],
+  ['M','山口 航輝','1B',26,75,83,6400,0,'右投右打'],   ['M','藤岡 裕大','2B',33,76,76,12000,0,'右投左打'],
+  ['M','小川 龍成','2B',28,71,75,4200,0,'右投左打'],   ['M','安田 尚憲','3B',27,74,81,7200,0,'右投左打'],
+  ['M','上田 希由翔','3B',25,68,80,2600,0,'右投左打'], ['M','友杉 篤輝','SS',26,75,81,5400,0,'右投右打'],
+  ['M','茶谷 健太','SS',28,69,73,3800,0,'右投右打'],   ['M','ポランコ','OF',35,80,80,24000,1,'左投左打'],
+  ['M','藤原 恭大','OF',26,76,83,5800,0,'左投左打'],   ['M','髙部 瑛斗','OF',29,77,80,6800,0,'右投左打'],
+
+  // === 東北楽天ゴールデンイーグルス (E) ===
+  ['E','早川 隆久','SP',28,84,87,16000,0,'左投左打'],  ['E','岸 孝之','SP',41,76,76,16000,0,'右投右打'],
+  ['E','藤井 聖','SP',30,77,79,7200,0,'左投左打'],     ['E','古謝 樹','SP',25,74,83,3800,0,'左投左打'],
+  ['E','荘司 康誠','SP',26,73,83,4200,0,'右投右打'],   ['E','内 星龍','SP',24,72,81,3600,0,'右投左打'],
+  ['E','則本 昂大','RP',35,82,82,30000,0,'右投左打'],  ['E','藤平 尚真','RP',28,80,83,7500,0,'右投右打'],
+  ['E','鈴木 翔天','RP',30,78,80,8200,0,'左投左打'],   ['E','酒居 知史','RP',33,76,76,11000,0,'右投右打'],
+  ['E','渡辺 翔太','RP',26,75,80,5400,0,'右投右打'],   ['E','西垣 雅矢','RP',27,71,76,3200,0,'右投左打'],
+  ['E','太田 光','C',30,73,75,6500,0,'右投右打'],      ['E','石原 彪','C',27,70,76,3400,0,'右投右打'],
+  ['E','安田 悠馬','C',26,69,79,2800,0,'右投左打'],    ['E','浅村 栄斗','1B',36,81,81,45000,0,'右投右打'],
+  ['E','伊藤 裕季也','1B',30,70,73,3800,0,'右投右打'], ['E','小深田 大翔','2B',31,77,78,12000,0,'右投左打'],
+  ['E','黒川 史陽','2B',25,68,78,2400,0,'右投左打'],   ['E','鈴木 大地','3B',37,74,74,14000,0,'右投左打'],
+  ['E','村林 一輝','SS',29,77,80,8500,0,'右投右打'],   ['E','宗山 塁','SS',23,74,90,3400,0,'右投左打'],
+  ['E','辰己 涼介','OF',30,84,86,18000,0,'右投左打'],  ['E','小郷 裕哉','OF',30,78,80,8500,0,'右投左打'],
+  ['E','島内 宏明','OF',36,72,72,12000,0,'左投左打'],  ['E','中島 大輔','OF',25,70,79,2600,0,'右投左打'],
+
+  // === オリックス・バファローズ (B) ===
+  ['B','宮城 大弥','SP',25,88,92,24000,0,'左投左打'],  ['B','山下 舜平大','SP',24,83,92,9500,0,'右投右打'],
+  ['B','曽谷 龍平','SP',26,80,85,7800,0,'左投左打'],   ['B','A.エスピノーザ','SP',28,81,83,16000,1,'右投右打'],
+  ['B','田嶋 大樹','SP',30,76,77,12000,0,'左投左打'],  ['B','東 晃平','SP',27,75,80,5800,0,'右投右打'],
+  ['B','マチャド','RP',33,85,85,22000,1,'右投右打'],   ['B','ペルドモ','RP',33,81,81,18000,1,'右投右打'],
+  ['B','古田島 成龍','RP',27,79,83,6500,0,'右投右打'], ['B','平野 佳寿','RP',42,74,74,15000,0,'右投右打'],
+  ['B','宇田川 優希','RP',28,76,80,7500,0,'右投右打'], ['B','山﨑 颯一郎','RP',28,75,79,7200,0,'右投右打'],
+  ['B','森 友哉','C',31,84,85,40000,0,'右投左打'],     ['B','若月 健矢','C',31,76,77,12000,0,'右投右打'],
+  ['B','頓宮 裕真','1B',30,77,79,9500,0,'右投右打'],   ['B','B.シーモア','1B',28,75,79,13000,1,'左投左打'],
+  ['B','太田 椋','2B',25,78,84,6800,0,'右投右打'],     ['B','西野 真弘','2B',36,72,72,6500,0,'右投左打'],
+  ['B','宗 佑磨','3B',30,76,78,13000,0,'右投左打'],    ['B','横山 聖哉','3B',21,65,85,1500,0,'右投左打'],
+  ['B','紅林 弘太郎','SS',24,80,86,11000,0,'右投右打'],['B','野口 智哉','SS',27,70,76,3800,0,'右投左打'],
+  ['B','西川 龍馬','OF',32,81,82,30000,0,'右投左打'],  ['B','中川 圭太','OF',30,78,80,11000,0,'右投右打'],
+  ['B','杉本 裕太郎','OF',35,76,76,14000,0,'右投右打'],['B','麦谷 祐介','OF',24,69,82,2200,0,'右投左打'],
+
+  // === 埼玉西武ライオンズ (L) ===
+  ['L','今井 達也','SP',28,87,90,22000,0,'右投右打'],  ['L','髙橋 光成','SP',29,80,82,19000,0,'右投右打'],
+  ['L','隅田 知一郎','SP',27,82,86,12000,0,'左投左打'],['L','武内 夏暉','SP',25,83,89,8500,0,'左投左打'],
+  ['L','松本 航','SP',30,73,75,8500,0,'右投右打'],     ['L','渡邉 勇太朗','SP',26,72,79,3800,0,'右投右打'],
+  ['L','平良 海馬','RP',27,88,91,26000,0,'右投左打'],  ['L','甲斐野 央','RP',30,77,79,7800,0,'右投左打'],
+  ['L','佐藤 隼輔','RP',26,76,81,5800,0,'左投左打'],   ['L','水上 由伸','RP',28,74,77,6200,0,'右投右打'],
+  ['L','豆田 泰志','RP',23,71,80,2600,0,'右投右打'],   ['L','羽田 慎之介','RP',23,70,84,2200,0,'左投左打'],
+  ['L','古賀 悠斗','C',27,74,79,5200,0,'右投右打'],    ['L','炭谷 銀仁朗','C',39,68,68,6500,0,'右投右打'],
+  ['L','是澤 涼輔','C',26,64,73,1600,0,'右投右打'],    ['L','渡部 健人','1B',28,69,76,2800,0,'右投右打'],
+  ['L','村田 怜音','1B',25,67,79,1800,0,'右投右打'],   ['L','外崎 修汰','2B',33,77,77,18000,0,'右投右打'],
+  ['L','滝澤 夏央','2B',23,70,80,2600,0,'右投左打'],   ['L','佐藤 龍世','3B',29,74,77,5400,0,'右投右打'],
+  ['L','中村 剛也','3B',43,71,71,12000,0,'右投右打'],  ['L','源田 壮亮','SS',33,81,81,28000,0,'右投左打'],
+  ['L','児玉 亮涼','SS',28,67,72,2600,0,'右投右打'],   ['L','西川 愛也','OF',27,76,82,5800,0,'右投左打'],
+  ['L','長谷川 信哉','OF',24,72,81,3400,0,'右投右打'], ['L','蛭間 拓哉','OF',26,70,79,3200,0,'左投左打']
+];
+
+// FA市場・外国人市場・ドラフト市場のリアルモデルデータ
+const NPB_FA_RAW = [
+  ['大山 悠輔型・強打一塁手','1B',31,83,84,32000,0,'右投右打','優勝重視'],
+  ['甲斐 拓也型・球界屈指捕手','C',33,81,81,28000,0,'右投右打','金銭重視'],
+  ['九里 亜蓮型・タフネス先発','SP',34,79,79,18000,0,'右投右打','出場機会重視'],
+  ['福谷 浩司型・経験豊富右腕','SP',35,74,74,9000,0,'右投右打','出場機会重視'],
+  ['茂木 栄五郎型・強打内野手','3B',32,76,76,12000,0,'右投左打','出場機会重視'],
+  ['佐野 恵太型・首位打者外野','OF',31,80,81,22000,0,'右投左打','金銭重視'],
+  ['原口 文仁型・代打の切り札','1B',34,72,72,6500,0,'右投右打','優勝重視'],
+  ['木下 拓哉型・強肩正捕手','C',34,74,74,9500,0,'右投右打','出場機会重視']
+];
+
+const NPB_FOREIGN_RAW = [
+  ['T.バウアー型・サイヤング右腕','SP',34,88,88,45000,1,'右投右打','メジャー通算80勝超の剛腕。圧倒的奪三振能力を誇る。'],
+  ['J.ウォーカー型・長距離砲外野','OF',32,76,77,15000,1,'右投右打','驚異的なパワーを持つ大砲。守備面にはやや課題。'],
+  ['M.マイコラス型・制球派先発','SP',30,82,84,20000,1,'右投右打','高精度のコマンドと多彩な変化球で試合を作る。'],
+  ['R.スアレス型・160キロ守護神','RP',29,85,87,24000,1,'右投右打','最速161キロのストレートで打者をねじ伏せる。'],
+  ['A.ジョーンズ型・メジャー実績砲','OF',33,79,79,28000,1,'右投右打','選球眼と一発長打が武器のベテランスラッガー。'],
+  ['C.クリスチャン型・格安ブレイク候補','SP',26,80,86,6500,1,'左投左打','3Aで急成長中の若手左腕。年俸以上の活躍が期待できる掘り出し物。'],
+  ['D.サンタナ型・広角打法スラッガー','OF',28,81,84,12000,1,'右投右打','日本野球への適応力が極めて高く、打率3割・25本を狙える。'],
+  ['L.カスティーヨ型・剛腕リリーバー','RP',27,78,83,8500,1,'右投右打','落ちる変化球が武器のセットアップ候補。']
+];
+
+const NPB_DRAFT_RAW = [
+  ['金丸 夢斗型・大学No.1左腕','SP',22,74,92,10000,0,'左投左打','大学生'],
+  ['宗山 塁型・20年に1人の遊撃手','SS',22,73,91,10000,0,'右投左打','大学生'],
+  ['西川 史礁型・強打のスラッガー外野','OF',22,70,88,9000,0,'右投右打','大学生'],
+  ['中村 優斗型・最速159キロ剛腕','SP',22,71,89,9000,0,'右投左打','大学生'],
+  ['石塚 裕惺型・高校通算発砲内野手','3B',18,62,89,8000,0,'右投右打','高校生'],
+  ['今朝丸 裕喜型・長身本格派右腕','SP',18,61,88,7500,0,'右投右打','高校生'],
+  ['渡部 聖弥型・走攻守三拍子外野','OF',22,69,86,8000,0,'右投右打','大学生'],
+  ['伊原 陵人型・即戦力社会人左腕','SP',24,72,83,7500,0,'左投左打','社会人'],
+  ['麦谷 祐介型・俊足強肩センター','OF',22,68,85,7000,0,'右投左打','大学生'],
+  ['箱山 遥人型・世代最強キャッチャー','C',18,60,86,7000,0,'右投右打','高校生']
+];
+
+// ゲーム状態
+let selectedRosterMode = 'real'; // 'real' or 'shuffle'
 let gameState = null;
 let currentTab = 'home';
 let rosterFilter = { team: 'USER', pos: 'ALL', search: '', sortBy: 'overall', sortDir: 'desc' };
 let tradeState = { targetTeamId: 'H', userSelectedIds: [], targetSelectedIds: [], cashOffer: 0, lastResponse: null };
-let selectedDraftIds = [];
 
-// ユーティリティ
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 function getRank(val) {
   if (val >= 88) return 'S';
   if (val >= 78) return 'A';
@@ -698,93 +628,64 @@ function formatMoney(manYen) {
   return `${manYen.toLocaleString()}万円`;
 }
 function formatShortMoney(manYen) {
-  if (Math.abs(manYen) >= 10000) {
-    return `${(manYen / 10000).toFixed(1)}億`;
-  }
+  if (Math.abs(manYen) >= 10000) return `${(manYen / 10000).toFixed(1)}億`;
   return `${manYen}万`;
 }
-
 function showToast(msg) {
   const container = document.getElementById('toast-container');
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = msg;
   container.appendChild(el);
-  setTimeout(() => { el.remove(); }, 3400);
+  setTimeout(() => el.remove(), 3500);
 }
 
-// 選手データジェネレーター（初期データ生成用）
-function generatePlayer(id, teamId, pos, tier = 'regular', isForeign = false) {
-  const name = isForeign
-    ? `${pick(FOREIGN_FIRST)}・${pick(FOREIGN_LAST)}`
-    : `${pick(LAST_NAMES)} ${pick(FIRST_NAMES)}`;
-
-  let age, baseOverall, salary;
-  if (tier === 'star') {
-    age = rand(26, 33);
-    baseOverall = rand(80, 92);
-    salary = rand(22000, 55000);
-  } else if (tier === 'regular') {
-    age = rand(24, 34);
-    baseOverall = rand(66, 79);
-    salary = rand(6500, 20000);
-  } else if (tier === 'prospect') {
-    age = rand(19, 23);
-    baseOverall = rand(48, 66);
-    salary = rand(800, 2800);
-  } else {
-    age = rand(23, 36);
-    baseOverall = rand(45, 62);
-    salary = rand(1200, 5500);
-  }
-
-  const potential = age <= 23 ? clamp(baseOverall + rand(12, 28), 55, 95)
-                  : age <= 27 ? clamp(baseOverall + rand(4, 15), 50, 94)
-                  : clamp(baseOverall + rand(-2, 4), 40, 92);
-
+// 生データから選手オブジェクトを構築
+function hydratePlayer(raw, id, overrideTeamId = null) {
+  const [origTeamId, name, pos, age, overall, potential, salary, isForeignInt, batsThrows] = raw;
+  const teamId = overrideTeamId || origTeamId;
+  const isForeign = isForeignInt === 1;
   const isPitcher = (pos === 'SP' || pos === 'RP');
+  const b = overall;
+
   const subPositions = [];
-  if (!isPitcher) {
+  if (!isPitcher && Math.random() < 0.5) {
     const candidates = ['C', '1B', '2B', '3B', 'SS', 'OF'].filter(p => p !== pos);
-    if (Math.random() < 0.55) subPositions.push(pick(candidates));
-  } else {
-    if (Math.random() < 0.35) subPositions.push(pos === 'SP' ? 'RP' : 'SP');
+    subPositions.push(pick(candidates));
+  } else if (isPitcher && Math.random() < 0.3) {
+    subPositions.push(pos === 'SP' ? 'RP' : 'SP');
   }
 
-  const b = baseOverall;
   const stats = isPitcher ? {
-    velocity: clamp(rand(142, 158), 135, 165),
-    control: clamp(b + rand(-10, 10), 30, 99),
-    stamina: pos === 'SP' ? clamp(b + rand(-5, 12), 45, 99) : clamp(rand(35, 60), 25, 75),
-    breaking: clamp(b + rand(-10, 12), 30, 99),
-    strikeout: clamp(b + rand(-12, 14), 30, 99),
-    hrPrevent: clamp(b + rand(-10, 10), 30, 99)
+    velocity: clamp(Math.round(140 + (b - 60) * 0.45 + rand(-3, 4)), 138, 163),
+    control: clamp(b + rand(-7, 8), 35, 99),
+    stamina: pos === 'SP' ? clamp(b + rand(-4, 10), 50, 99) : clamp(rand(38, 62), 30, 75),
+    breaking: clamp(b + rand(-6, 9), 35, 99),
+    strikeout: clamp(b + rand(-8, 10), 35, 99),
+    hrPrevent: clamp(b + rand(-7, 8), 35, 99)
   } : {
-    contact: clamp(b + rand(-10, 10), 30, 99),
-    power: clamp(b + rand(-14, 14), 25, 99),
-    eye: clamp(b + rand(-10, 10), 30, 99),
-    speed: clamp(b + rand(-15, 15), 25, 99),
-    arm: clamp(b + rand(-10, 12), 30, 99),
-    fielding: clamp(b + rand(-10, 12), 30, 99),
-    catching: clamp(b + rand(-8, 10), 35, 99)
+    contact: clamp(b + rand(-7, 8), 35, 99),
+    power: clamp(b + rand(-10, 11), 30, 99),
+    eye: clamp(b + rand(-7, 8), 35, 99),
+    speed: clamp(b + rand(-12, 12), 30, 99),
+    arm: clamp(b + rand(-7, 9), 35, 99),
+    fielding: clamp(b + rand(-7, 9), 35, 99),
+    catching: clamp(b + rand(-6, 8), 40, 99)
   };
 
-  // 過去成績（2026年シーズン）
-  const pastStats = isPitcher
-    ? {
-        games: pos === 'SP' ? rand(14, 27) : rand(25, 62),
-        wins: pos === 'SP' ? rand(3, 15) : rand(0, 6),
-        losses: pos === 'SP' ? rand(2, 12) : rand(0, 5),
-        saves: pos === 'RP' && Math.random() < 0.35 ? rand(5, 36) : 0,
-        era: Number((Math.max(1.65, 5.2 - (baseOverall - 45) * 0.065 + (Math.random() * 0.7 - 0.35))).toFixed(2))
-      }
-    : {
-        games: tier === 'prospect' ? rand(5, 55) : rand(85, 143),
-        avg: Number((Math.min(0.345, Math.max(0.185, 0.200 + (baseOverall - 45) * 0.0024 + (Math.random() * 0.03 - 0.015)))).toFixed(3)),
-        hr: Math.max(0, Math.round(((stats.power - 42) * 0.55) + rand(-3, 5))),
-        rbi: Math.max(2, Math.round(((baseOverall - 42) * 1.65) + rand(-8, 12))),
-        sb: Math.max(0, Math.round(((stats.speed - 55) * 0.55) + rand(-2, 6)))
-      };
+  const pastStats = isPitcher ? {
+    games: pos === 'SP' ? rand(15, 26) : rand(30, 62),
+    wins: pos === 'SP' ? Math.max(1, Math.round((b - 60) * 0.45 + rand(-2, 3))) : rand(0, 5),
+    losses: pos === 'SP' ? rand(3, 11) : rand(0, 4),
+    saves: pos === 'RP' && b >= 82 ? rand(20, 40) : 0,
+    era: Number(Math.max(1.45, 4.9 - (b - 50) * 0.065 + (Math.random() * 0.5 - 0.25)).toFixed(2))
+  } : {
+    games: b >= 70 ? rand(105, 143) : rand(15, 75),
+    avg: Number(clamp(0.205 + (b - 50) * 0.0023 + (Math.random() * 0.024 - 0.012), 0.185, 0.340).toFixed(3)),
+    hr: Math.max(0, Math.round(((stats.power - 45) * 0.62) + rand(-3, 5))),
+    rbi: Math.max(4, Math.round(((b - 45) * 1.75) + rand(-6, 10))),
+    sb: Math.max(0, Math.round(((stats.speed - 58) * 0.6) + rand(-2, 5)))
+  };
 
   return {
     id,
@@ -793,118 +694,86 @@ function generatePlayer(id, teamId, pos, tier = 'regular', isForeign = false) {
     age,
     pos,
     subPositions,
-    batsThrows: isPitcher ? (Math.random() < 0.72 ? '右投右打' : '左投左打') : pick(['右投右打', '右投左打', '左投左打']),
+    batsThrows,
     salary,
-    contractYears: tier === 'star' ? rand(1, 4) : rand(1, 2),
-    squad: (tier === 'star' || tier === 'regular') ? '1軍' : '2軍',
-    overall: baseOverall,
+    contractYears: b >= 82 ? rand(2, 4) : rand(1, 2),
+    squad: '1軍',
+    overall,
     potential,
-    injuryRisk: rand(10, 65),
-    popularity: tier === 'star' ? rand(72, 96) : tier === 'regular' ? rand(45, 75) : rand(15, 50),
-    faStatus: age >= 28 && Math.random() < 0.22 ? '取得済' : '未取得',
+    injuryRisk: rand(10, 55),
+    popularity: b >= 83 ? rand(78, 97) : b >= 74 ? rand(52, 78) : rand(20, 52),
+    faStatus: age >= 29 && Math.random() < 0.25 ? '取得済' : '未取得',
     isForeign,
-    uniformNumber: rand(1, 69),
     stats,
-    pastStats,
-    seasonStats: null
+    pastStats
   };
 }
 
-function createInitialDatabase() {
-  const players = [];
-  let seq = 1;
+function createDatabaseFromBuiltin(mode) {
+  let players = [];
 
-  // 12球団 × 26名（一軍18名・二軍8名）＝ 312名
-  const rosterBlueprint = [
-    ['SP', 'star'], ['SP', 'regular'], ['SP', 'regular'], ['SP', 'regular'], ['SP', 'prospect'], ['SP', 'depth'],
-    ['RP', 'star'], ['RP', 'regular'], ['RP', 'regular'], ['RP', 'regular'], ['RP', 'prospect'], ['RP', 'depth'],
-    ['C',  'regular'], ['C',  'depth'], ['C', 'prospect'],
-    ['1B', 'regular'], ['1B', 'depth'],
-    ['2B', 'regular'], ['2B', 'prospect'],
-    ['3B', 'star'],    ['3B', 'depth'],
-    ['SS', 'regular'], ['SS', 'prospect'],
-    ['OF', 'star'],    ['OF', 'regular'], ['OF', 'regular'], ['OF', 'prospect'], ['OF', 'depth']
-  ];
-
-  TEAMS_MASTER.forEach(team => {
-    // チームごとの弱点ポジションは意図的に層の厚さを下げる
-    rosterBlueprint.forEach(([pos, tier]) => {
-      let adjustedTier = tier;
-      if (team.needs.includes(pos) && tier === 'star') adjustedTier = 'regular';
-      if (team.needs.includes(pos) && tier === 'regular' && Math.random() < 0.5) adjustedTier = 'depth';
-
-      const isForeign = (adjustedTier === 'regular' && Math.random() < 0.14);
-      const p = generatePlayer(`P_${seq++}`, team.id, pos, adjustedTier, isForeign);
-      // 一軍枠調整（最初は上位18名を1軍）
-      players.push(p);
+  if (mode === 'real') {
+    NPB_REAL_ROSTER_RAW.forEach((raw, idx) => {
+      players.push(hydratePlayer(raw, `NPB_${idx + 1}`));
+    });
+  } else {
+    // ポジション別に分類してシャッフルし、12球団へ均等分配
+    const teamIds = TEAMS_MASTER.map(t => t.id);
+    const byPos = {};
+    POSITIONS.forEach(p => { byPos[p] = []; });
+    NPB_REAL_ROSTER_RAW.forEach(raw => {
+      byPos[raw[2]].push(raw);
     });
 
-    // 各チーム上位18名を1軍に設定
-    const teamPlayers = players.filter(p => p.teamId === team.id).sort((a, b) => b.overall - a.overall);
-    teamPlayers.forEach((p, idx) => { p.squad = idx < 18 ? '1軍' : '2軍'; });
+    let seq = 1;
+    POSITIONS.forEach(pos => {
+      const shuffled = shuffleArray(byPos[pos]);
+      shuffled.forEach((raw, i) => {
+        const assignedTeam = teamIds[i % 12];
+        players.push(hydratePlayer(raw, `NPB_${seq++}`, assignedTeam));
+      });
+    });
+  }
+
+  // 各球団の上位18名を1軍、残りを2軍に自動設定
+  TEAMS_MASTER.forEach(t => {
+    const roster = players.filter(p => p.teamId === t.id).sort((a, b) => b.overall - a.overall);
+    roster.forEach((p, idx) => { p.squad = idx < 18 ? '1軍' : '2軍'; });
   });
 
-  // FA市場選手（10名）
-  const faPlayers = [];
-  const faConfigs = [
-    ['SP', 'star', '優勝重視'], ['OF', 'star', '金銭重視'], ['SS', 'regular', '出場機会重視'],
-    ['RP', 'star', '金銭重視'], ['3B', 'regular', '優勝重視'], ['C', 'regular', '出場機会重視'],
-    ['1B', 'regular', '金銭重視'], ['SP', 'regular', '出場機会重視'], ['2B', 'regular', '優勝重視'],
-    ['OF', 'regular', '金銭重視']
-  ];
-  faConfigs.forEach(([pos, tier, pref], i) => {
-    const p = generatePlayer(`FA_${i+1}`, 'FA', pos, tier, false);
-    p.age = rand(28, 34);
+  // FA市場
+  const faPlayers = NPB_FA_RAW.map((raw, i) => {
+    const [name, pos, age, ovr, pot, sal, isF, bt, pref] = raw;
+    const p = hydratePlayer(['FA', name, pos, age, ovr, pot, sal, isF, bt], `FA_${i + 1}`, 'FA');
     p.faPreference = pref;
     p.faCompetingTeams = rand(1, 3);
-    p.desiredSalary = Math.round(p.salary * 1.25);
+    p.desiredSalary = Math.round(sal * 1.15);
     p.desiredYears = rand(2, 4);
-    faPlayers.push(p);
+    return p;
   });
 
-  // 外国人市場選手（10名）
-  const foreignPlayers = [];
-  const fPos = ['SP', 'SP', 'RP', 'RP', '1B', '3B', 'OF', 'OF', 'OF', 'SP'];
-  fPos.forEach((pos, i) => {
-    const tier = i % 3 === 0 ? 'star' : (i % 2 === 0 ? 'regular' : 'depth');
-    const p = generatePlayer(`FR_${i+1}`, 'FOREIGN', pos, tier, true);
-    p.age = rand(25, 32);
-    // 実際の能力と推定年俸にギャップを持たせる（格安大当たり・高額ハズレ要素）
-    const hiddenGem = Math.random() < 0.25;
-    if (hiddenGem) {
-      p.overall = clamp(p.overall + 16, 75, 89);
-      p.salary = rand(4500, 8500);
-    }
-    p.scoutLevel = 0; // 0: 未調査, 1: 一次調査, 2: 徹底調査
-    p.adaptability = rand(40, 95);
-    p.scoutNote = pick([
-      'メジャー通算出場経験あり。パワーと球威は一級品。',
-      '3Aで好成績を残す巧打者。変化球への対応が鍵。',
-      '最速158キロの剛腕。制球面にやや課題を残す。',
-      '守備範囲が広く俊足。日本の野球スタイルに合いそう。',
-      '独立リーグから這い上がったハングリー精神の持ち主。'
-    ]);
-    foreignPlayers.push(p);
+  // 外国人市場
+  const foreignPlayers = NPB_FOREIGN_RAW.map((raw, i) => {
+    const [name, pos, age, ovr, pot, sal, isF, bt, note] = raw;
+    const p = hydratePlayer(['FOREIGN', name, pos, age, ovr, pot, sal, isF, bt], `FR_${i + 1}`, 'FOREIGN');
+    p.scoutLevel = 0;
+    p.adaptability = rand(45, 95);
+    p.scoutNote = note;
+    return p;
   });
 
-  // ドラフト候補生（16名）
-  const draftProspects = [];
-  const dPos = ['SP', 'SP', 'SP', 'RP', 'RP', 'C', '1B', '2B', '3B', 'SS', 'SS', 'OF', 'OF', 'OF', 'SP', 'C'];
-  dPos.forEach((pos, i) => {
-    const p = generatePlayer(`DR_${i+1}`, 'DRAFT', pos, 'prospect', false);
-    p.age = pick([18, 22, 22, 24]);
-    p.category = p.age === 18 ? '高校生' : p.age === 22 ? '大学生' : '社会人';
-    p.salary = p.age === 18 ? 700 : 1200;
-    p.contractBonus = rand(4000, 10000);
-    p.potential = rand(74, 95);
-    p.overall = rand(48, 68);
-    draftProspects.push(p);
+  // ドラフト候補
+  const draftProspects = NPB_DRAFT_RAW.map((raw, i) => {
+    const [name, pos, age, ovr, pot, bonus, isF, bt, cat] = raw;
+    const p = hydratePlayer(['DRAFT', name, pos, age, ovr, pot, age === 18 ? 700 : 1200, isF, bt], `DR_${i + 1}`, 'DRAFT');
+    p.category = cat;
+    p.contractBonus = bonus;
+    return p;
   });
 
   return { players, faPlayers, foreignPlayers, draftProspects };
 }
 
-// チーム戦力計算
 function evaluateTeamPower(teamId, allPlayers) {
   const roster = allPlayers.filter(p => p.teamId === teamId);
   const hitters = roster.filter(p => p.pos !== 'SP' && p.pos !== 'RP').sort((a, b) => b.overall - a.overall);
@@ -924,20 +793,19 @@ function evaluateTeamPower(teamId, allPlayers) {
   const youth = avg(roster.filter(p => p.age <= 25), p => p.potential);
   const avgAge = roster.length ? (roster.reduce((s, p) => s + p.age, 0) / roster.length).toFixed(1) : '27.0';
   const totalSalary = roster.reduce((s, p) => s + p.salary, 0);
-  const salaryEff = clamp(Math.round(( (hitting + spPower + rpPower) / 3 ) / Math.max(0.5, totalSalary / 260000) * 75), 35, 98);
+  const salaryEff = clamp(Math.round(((hitting + spPower + rpPower) / 3) / Math.max(0.5, totalSalary / 260000) * 75), 35, 98);
 
   const total = Math.round(
     hitting * 0.16 + power * 0.14 + speed * 0.08 + defense * 0.12 +
     spPower * 0.22 + rpPower * 0.16 + depth * 0.12
   );
 
-  // ポジション別評価
   const posScores = {};
   POSITIONS.forEach(pos => {
     const candidates = roster.filter(p => p.pos === pos || (p.subPositions && p.subPositions.includes(pos)))
                              .sort((a, b) => b.overall - a.overall);
-    const best = candidates[0] ? candidates[0].overall : 40;
-    const second = candidates[1] ? candidates[1].overall : 38;
+    const best = candidates[0] ? candidates[0].overall : 45;
+    const second = candidates[1] ? candidates[1].overall : 42;
     posScores[pos] = Math.round(best * 0.72 + second * 0.28);
   });
 
@@ -949,11 +817,17 @@ function evaluateTeamPower(teamId, allPlayers) {
 }
 
 // ============================================================================
-// GAME INITIALIZATION & STATE MANAGEMENT
+// UI & GAME FLOW
 // ============================================================================
 
+function selectRosterMode(mode) {
+  selectedRosterMode = mode;
+  document.getElementById('mode-real').classList.toggle('active', mode === 'real');
+  document.getElementById('mode-shuffle').classList.toggle('active', mode === 'shuffle');
+}
+
 function renderTeamSelection() {
-  const saved = localStorage.getItem('stove_league_gm_save_v1');
+  const saved = localStorage.getItem('stove_league_gm_npb_v2');
   if (saved) {
     document.getElementById('btn-continue-save').style.display = 'inline-block';
   }
@@ -964,13 +838,20 @@ function renderTeamSelection() {
   pacificGrid.innerHTML = '';
 
   TEAMS_MASTER.forEach(team => {
+    const previewNames = NPB_REAL_ROSTER_RAW
+      .filter(r => r[0] === team.id)
+      .sort((a, b) => b[4] - a[4])
+      .slice(0, 4)
+      .map(r => r[1])
+      .join('・');
+
     const card = document.createElement('div');
     card.className = 'team-select-card';
     card.style.setProperty('--card-accent', team.color);
     card.onclick = () => startNewGame(team.id);
 
     card.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
         <div>
           <div style="font-size:1.12rem; font-weight:900; color:#fff;">${team.name}</div>
           <div style="font-size:0.78rem; color:var(--text-sub);">${team.policy}</div>
@@ -979,7 +860,10 @@ function renderTeamSelection() {
           予算 ${formatShortMoney(team.budget)}
         </span>
       </div>
-      <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:12px; min-height:38px;">${team.desc}</p>
+      <p style="font-size:0.8rem; color:#cbd5e1; margin-bottom:8px;">${team.desc}</p>
+      <div style="font-size:0.75rem; color:#93c5fd; margin-bottom:10px;">
+        代表選手: <strong>${previewNames}</strong>
+      </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:var(--text-sub); border-top:1px solid var(--border-color); padding-top:8px;">
         <span>補強ポイント: <strong style="color:#fbbf24;">${team.needs.map(n => POS_NAMES[n]).join('・')}</strong></span>
         <span style="color:${team.color}; font-weight:800;">GM就任 →</span>
@@ -992,7 +876,7 @@ function renderTeamSelection() {
 }
 
 function startNewGame(userTeamId) {
-  const db = createInitialDatabase();
+  const db = createDatabaseFromBuiltin(selectedRosterMode);
   const userTeam = TEAMS_MASTER.find(t => t.id === userTeamId);
 
   const teamsState = {};
@@ -1006,15 +890,17 @@ function startNewGame(userTeamId) {
     };
   });
 
-  // 初期スタメン・ローテ自動設定
   const lineups = {};
   TEAMS_MASTER.forEach(t => {
     lineups[t.id] = buildAutoLineup(t.id, db.players);
   });
 
+  const modeLabel = selectedRosterMode === 'shuffle' ? '【全選手ランダムシャッフル編成】' : '【リアル所属編成】';
+
   gameState = {
     year: 2026,
     daysRemaining: 60,
+    rosterMode: selectedRosterMode,
     userTeamId,
     teams: teamsState,
     players: db.players,
@@ -1024,11 +910,9 @@ function startNewGame(userTeamId) {
     draftPicksRemaining: 3,
     lineups,
     news: [
-      { day: '11/01', tag: 'ストーブリーグ開幕', text: `${userTeam.name}の新GMに就任。補強予算${formatMoney(userTeam.budget)}を元手に60日間の編成が始まる！` },
-      { day: '11/01', tag: 'FA公示', text: `今オフのFA宣言選手が公示。大型補強を狙う各球団の激しい争奪戦が予想される。` },
+      { day: '11/01', tag: 'ストーブリーグ開幕', text: `${modeLabel} ${userTeam.name}の新GMに就任。補強予算${formatMoney(userTeam.budget)}を元手に60日間の編成が始まる！` },
       { day: '11/01', tag: 'トレード解禁', text: `12球団のトレード交渉が解禁。補強ポイント合致による大型トレード成立なるか。` }
     ],
-    seasonHistory: [],
     lastPennantResult: null
   };
 
@@ -1040,7 +924,7 @@ function startNewGame(userTeamId) {
 
   saveGame();
   launchApp();
-  showToast(`${userTeam.name}のGMに就任しました！`);
+  showToast(`${userTeam.name}のGMに就任しました！${modeLabel}`);
 }
 
 function buildAutoLineup(teamId, players) {
@@ -1061,7 +945,6 @@ function buildAutoLineup(teamId, players) {
     }
   });
 
-  // DH枠（最高打力野手）
   const dhCandidate = roster
     .filter(p => !usedIds.has(p.id) && p.pos !== 'SP' && p.pos !== 'RP')
     .sort((a, b) => b.overall - a.overall)[0];
@@ -1089,24 +972,17 @@ function applyTeamTheme() {
   const team = gameState.teams[gameState.userTeamId];
   document.documentElement.style.setProperty('--accent', team.color);
   document.documentElement.style.setProperty('--accent-soft', `${team.color}26`);
-  // 明るい黄色系は文字色を黒に
   const lightColors = ['#eab308', '#facc15'];
   document.documentElement.style.setProperty('--accent-text', lightColors.includes(team.color) ? '#0f172a' : '#ffffff');
 }
 
 function getCurrentDateString() {
   const totalElapsed = 60 - gameState.daysRemaining;
-  const baseDate = new Date(gameState.year, 10, 1); // 11月1日
+  const baseDate = new Date(gameState.year, 10, 1);
   baseDate.setDate(baseDate.getDate() + totalElapsed);
-  const y = baseDate.getFullYear();
-  const m = String(baseDate.getMonth() + 1).padStart(2, '0');
-  const d = String(baseDate.getDate()).padStart(2, '0');
-  return `${y}/${m}/${d}`;
+  return `${baseDate.getFullYear()}/${String(baseDate.getMonth() + 1).padStart(2, '0')}/${String(baseDate.getDate()).padStart(2, '0')}`;
 }
-
-function getShortDateString() {
-  return getCurrentDateString().slice(5);
-}
+function getShortDateString() { return getCurrentDateString().slice(5); }
 
 function updateTopbar() {
   const team = gameState.teams[gameState.userTeamId];
@@ -1121,48 +997,37 @@ function updateTopbar() {
   document.getElementById('top-fan').textContent = `${team.fanSupport}% / ${team.boardTrust}%`;
 }
 
-// ============================================================================
-// TIME PROGRESSION & AUTONOMOUS CPU MOVES
-// ============================================================================
-
 function advanceDays(days) {
   if (gameState.daysRemaining <= 0) {
     showToast('交渉期間は終了しています。「ペナント開幕へ」からシーズンを開始してください。');
     switchTab('pennant');
     return;
   }
-
   const actualDays = Math.min(days, gameState.daysRemaining);
   for (let i = 0; i < actualDays; i++) {
     gameState.daysRemaining--;
     simulateCpuDailyAction();
   }
-
   saveGame();
   updateTopbar();
   renderCurrentTab();
-
-  if (gameState.daysRemaining === 0) {
-    showToast('60日間のオフシーズン交渉期間が終了しました！ペナントレースへ進めます。');
-  }
+  if (gameState.daysRemaining === 0) showToast('60日間のオフシーズン交渉期間が終了しました！ペナントレースへ進めます。');
 }
 
 function simulateCpuDailyAction() {
   const dateStr = getShortDateString();
   const roll = Math.random();
 
-  // 1. CPU同士のトレード (確率16%)
   if (roll < 0.16) {
     const cpuTeams = TEAMS_MASTER.filter(t => t.id !== gameState.userTeamId);
     const tA = pick(cpuTeams);
     const tB = pick(cpuTeams.filter(t => t.id !== tA.id));
-    const pA = gameState.players.filter(p => p.teamId === tA.id && p.overall >= 62 && p.overall <= 80);
-    const pB = gameState.players.filter(p => p.teamId === tB.id && p.overall >= 62 && p.overall <= 80);
+    const pA = gameState.players.filter(p => p.teamId === tA.id && p.overall >= 65 && p.overall <= 80);
+    const pB = gameState.players.filter(p => p.teamId === tB.id && p.overall >= 65 && p.overall <= 80);
 
     if (pA.length && pB.length) {
       const playerA = pick(pA);
-      // 近い能力の選手を探す
-      const candidatesB = pB.filter(p => Math.abs(p.overall - playerA.overall) <= 5);
+      const candidatesB = pB.filter(p => Math.abs(p.overall - playerA.overall) <= 4);
       if (candidatesB.length) {
         const playerB = pick(candidatesB);
         playerA.teamId = tB.id;
@@ -1172,12 +1037,10 @@ function simulateCpuDailyAction() {
         addNews(dateStr, 'トレード成立', `${tA.short}・${playerA.name}(${POS_NAMES[playerA.pos]})と${tB.short}・${playerB.name}(${POS_NAMES[playerB.pos]})の電撃トレードが成立！`);
       }
     }
-  }
-  // 2. CPUのFA獲得 (確率14%)
-  else if (roll < 0.30 && gameState.faPlayers.length > 0) {
+  } else if (roll < 0.30 && gameState.faPlayers.length > 0 && gameState.daysRemaining < 48) {
     const fa = pick(gameState.faPlayers);
     const richCpu = TEAMS_MASTER.filter(t => t.id !== gameState.userTeamId && gameState.teams[t.id].currentBudget >= fa.desiredSalary);
-    if (richCpu.length && gameState.daysRemaining < 48) {
+    if (richCpu.length) {
       const winner = pick(richCpu);
       gameState.faPlayers = gameState.faPlayers.filter(x => x.id !== fa.id);
       fa.teamId = winner.id;
@@ -1187,34 +1050,12 @@ function simulateCpuDailyAction() {
       gameState.players.push(fa);
       gameState.teams[winner.id].currentBudget -= fa.salary;
       gameState.lineups[winner.id] = buildAutoLineup(winner.id, gameState.players);
-      addNews(dateStr, 'FA決着', `${winner.short}がFA宣言していた${fa.name}(${POS_NAMES[fa.pos]})の獲得を発表！年俸${formatShortMoney(fa.salary)}の${fa.contractYears}年契約。`);
+      addNews(dateStr, 'FA決着', `${winner.short}がFA市場の${fa.name}(${POS_NAMES[fa.pos]})の獲得を発表！`);
     }
-  }
-  // 3. CPUの外国人獲得 (確率12%)
-  else if (roll < 0.42 && gameState.foreignPlayers.length > 0) {
-    const fr = pick(gameState.foreignPlayers);
-    const cpuTeams = TEAMS_MASTER.filter(t => t.id !== gameState.userTeamId);
-    const buyer = pick(cpuTeams);
-    const currentForeigns = gameState.players.filter(p => p.teamId === buyer.id && p.isForeign).length;
-    if (currentForeigns < 4 && gameState.teams[buyer.id].currentBudget >= fr.salary && gameState.daysRemaining < 45) {
-      gameState.foreignPlayers = gameState.foreignPlayers.filter(x => x.id !== fr.id);
-      fr.teamId = buyer.id;
-      fr.squad = '1軍';
-      gameState.players.push(fr);
-      gameState.teams[buyer.id].currentBudget -= fr.salary;
-      addNews(dateStr, '新外国人契約', `${buyer.short}が新助っ人${fr.name}(${POS_NAMES[fr.pos]})の獲得を発表。`);
-    }
-  }
-  // 4. 球団動向ニュース (確率15%)
-  else if (roll < 0.57) {
+  } else if (roll < 0.44) {
     const t = pick(TEAMS_MASTER.filter(x => x.id !== gameState.userTeamId));
     const needName = POS_NAMES[pick(t.needs)];
-    const templates = [
-      `${t.short}編成部が${needName}の補強を最優先課題に設定。トレード市場を調査中。`,
-      `${t.short}監督が来季に向け「${needName}のレギュラー争いを活性化させたい」とコメント。`,
-      `${t.short}が若手主体の秋季キャンプを打ち上げ。来季の巻き返しへ手応え。`
-    ];
-    addNews(dateStr, '球団動向', pick(templates));
+    addNews(dateStr, '球団動向', `${t.short}編成部が${needName}の補強を最優先課題に設定。トレード市場を調査中。`);
   }
 }
 
@@ -1223,15 +1064,9 @@ function addNews(day, tag, text) {
   if (gameState.news.length > 60) gameState.news.pop();
 }
 
-// ============================================================================
-// TAB NAVIGATION & RENDERERS
-// ============================================================================
-
 function switchTab(tabName) {
   currentTab = tabName;
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tab === tabName);
-  });
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
   renderCurrentTab();
 }
 
@@ -1251,7 +1086,7 @@ function renderCurrentTab() {
 }
 
 // ----------------------------------------------------------------------------
-// TAB 1: HOME (DASHBOARD)
+// TAB 1: HOME
 // ----------------------------------------------------------------------------
 function renderHomeTab() {
   const team = gameState.teams[gameState.userTeamId];
@@ -1260,8 +1095,7 @@ function renderHomeTab() {
   const diffTotal = power.total - init.total;
   const diffSign = diffTotal > 0 ? `+${diffTotal}` : `${diffTotal}`;
   const diffColor = diffTotal > 0 ? '#34d399' : diffTotal < 0 ? '#f87171' : '#94a3b8';
-
-  const weakPositions = POSITIONS.filter(p => power.posScores[p] < 65);
+  const weakPositions = POSITIONS.filter(p => power.posScores[p] < 72);
 
   const metrics = [
     { label: '打撃力 (ミート)', val: power.hitting, init: init.hitting },
@@ -1284,25 +1118,22 @@ function renderHomeTab() {
         </div>
         <div style="font-size:0.76rem; color:var(--text-sub);">平均年齢: ${power.avgAge}歳 ｜ 年俸効率: ${power.salaryEff}</div>
       </div>
-
       <div class="card">
         <div style="font-size:0.78rem; color:var(--text-sub);">残り補強予算 / チーム総年俸</div>
         <div style="font-size:1.55rem; font-weight:900; color:#34d399; margin:4px 0;" class="num">${formatShortMoney(team.currentBudget)}</div>
         <div style="font-size:0.76rem; color:var(--text-sub);">総年俸: ${formatShortMoney(power.totalSalary)}</div>
       </div>
-
       <div class="card">
         <div style="font-size:0.78rem; color:var(--text-sub);">ファン支持率 / 経営陣信頼度</div>
         <div style="font-size:1.55rem; font-weight:900; margin:4px 0;" class="num">${team.fanSupport}% <span style="color:var(--text-muted); font-size:1rem;">/</span> ${team.boardTrust}%</div>
-        <div style="font-size:0.76rem; color:var(--text-sub);">人気選手放出は支持率低下に直結</div>
+        <div style="font-size:0.76rem; color:var(--text-sub);">主力スター放出は支持率低下に直結</div>
       </div>
-
       <div class="card">
         <div style="font-size:0.78rem; color:var(--text-sub);">フロント推奨 補強ポイント</div>
         <div style="font-size:1.25rem; font-weight:900; color:#fbbf24; margin:6px 0;">
           ${weakPositions.length ? weakPositions.map(p => POS_NAMES[p]).join('・') : '全ポジション充実'}
         </div>
-        <div style="font-size:0.76rem; color:var(--text-sub);">球団方針: ${team.policy}</div>
+        <div style="font-size:0.76rem; color:var(--text-sub);">編成モード: ${gameState.rosterMode === 'shuffle' ? '全選手ランダム分配' : '2026リアル所属'}</div>
       </div>
     </div>
 
@@ -1321,9 +1152,7 @@ function renderHomeTab() {
                 <span>${m.label}</span>
                 <span class="num"><strong>${m.val}</strong> <span class="rank-${getRank(m.val)}">${getRank(m.val)}</span> ${dStr}</span>
               </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${m.val}%;"></div>
-              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${m.val}%;"></div></div>
             </div>
           `;
         }).join('')}
@@ -1333,20 +1162,20 @@ function renderHomeTab() {
         <div class="card">
           <div class="card-header">
             <div class="card-title">ポジション別戦力マップ</div>
-            <span style="font-size:0.75rem; color:var(--text-sub);">65未満は補強推奨</span>
+            <span style="font-size:0.75rem; color:var(--text-sub);">72未満は補強推奨</span>
           </div>
           <div class="pos-map">
             ${POSITIONS.map(pos => {
               const sc = power.posScores[pos];
-              const cls = sc < 65 ? 'weak' : sc >= 78 ? 'strong' : '';
+              const cls = sc < 72 ? 'weak' : sc >= 82 ? 'strong' : '';
               return `
                 <div class="pos-box ${cls}">
                   <div style="font-size:0.75rem; color:var(--text-sub); font-weight:700;">${POS_NAMES[pos]} (${pos})</div>
                   <div style="font-size:1.35rem; font-weight:900; margin:2px 0;" class="num">
                     ${sc} <span class="rank-${getRank(sc)}" style="font-size:0.9rem;">${getRank(sc)}</span>
                   </div>
-                  <div style="font-size:0.7rem; color:${sc < 65 ? '#fca5a5' : '#94a3b8'};">
-                    ${sc < 65 ? '補強ポイント' : sc >= 78 ? '球界屈指' : '標準水準'}
+                  <div style="font-size:0.7rem; color:${sc < 72 ? '#fca5a5' : '#94a3b8'};">
+                    ${sc < 72 ? '補強ポイント' : sc >= 82 ? '球界屈指' : '標準水準'}
                   </div>
                 </div>
               `;
@@ -1368,24 +1197,11 @@ function renderHomeTab() {
         </div>
       </div>
     </div>
-
-    <div class="card" style="margin-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-      <div>
-        <div style="font-weight:800; font-size:0.95rem;">次のアクションを選択</div>
-        <div style="font-size:0.8rem; color:var(--text-sub);">トレード・FA・外国人補強で弱点を埋め、準備が整ったらペナントレースへ進みましょう。</div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-secondary" onclick="switchTab('trade')">トレード交渉へ</button>
-        <button class="btn-secondary" onclick="switchTab('fa')">FA市場へ</button>
-        <button class="btn-secondary" onclick="switchTab('foreign')">外国人スカウトへ</button>
-        <button class="btn-primary" onclick="switchTab('pennant')">ペナントレースへ進む →</button>
-      </div>
-    </div>
   `;
 }
 
 // ----------------------------------------------------------------------------
-// TAB 2: ROSTER (選手名鑑)
+// TAB 2: ROSTER
 // ----------------------------------------------------------------------------
 function renderRosterTab() {
   let list = gameState.players.filter(p => {
@@ -1408,7 +1224,7 @@ function renderRosterTab() {
   return `
     <div class="card">
       <div class="card-header" style="flex-wrap:wrap; gap:10px;">
-        <div class="card-title">12球団 選手名鑑 (${list.length}名)</div>
+        <div class="card-title">NPB12球団 選手名鑑 (${list.length}名)</div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <select onchange="rosterFilter.team=this.value; renderCurrentTab();">
             <option value="USER" ${rosterFilter.team==='USER'?'selected':''}>自球団 (${gameState.teams[gameState.userTeamId].short})</option>
@@ -1436,21 +1252,11 @@ function renderRosterTab() {
         <table>
           <thead>
             <tr>
-              <th>球団</th>
-              <th>区分</th>
-              <th>選手名</th>
-              <th>守備</th>
-              <th>年齢</th>
-              <th>総合</th>
-              <th>将来</th>
-              <th>年俸</th>
-              <th>契約</th>
-              <th>2026成績</th>
-              <th>操作</th>
+              <th>球団</th><th>区分</th><th>選手名</th><th>守備</th><th>年齢</th><th>総合</th><th>将来</th><th>年俸</th><th>契約</th><th>前季成績</th><th>操作</th>
             </tr>
           </thead>
           <tbody>
-            ${list.slice(0, 120).map(p => {
+            ${list.slice(0, 150).map(p => {
               const t = gameState.teams[p.teamId];
               const statStr = (p.pos === 'SP' || p.pos === 'RP')
                 ? `${p.pastStats.games}登板 ${p.pastStats.wins}勝${p.pastStats.losses}敗 防${p.pastStats.era}`
@@ -1464,7 +1270,7 @@ function renderRosterTab() {
                     ${p.isForeign ? '<span class="badge badge-foreign" style="margin-left:4px;">助</span>' : ''}
                     ${p.faStatus === '取得済' ? '<span class="badge badge-fa" style="margin-left:4px;">FA</span>' : ''}
                   </td>
-                  <td><span class="badge badge-pos">${POS_NAMES[p.pos]}</span> ${p.subPositions?.length ? `<span style="font-size:0.72rem;color:var(--text-sub);">(${p.subPositions.map(s=>POS_NAMES[s]).join('/')})</span>` : ''}</td>
+                  <td><span class="badge badge-pos">${POS_NAMES[p.pos]}</span></td>
                   <td class="num">${p.age}歳</td>
                   <td class="num"><strong class="rank-${getRank(p.overall)}">${p.overall} (${getRank(p.overall)})</strong></td>
                   <td class="num"><span class="rank-${getRank(p.potential)}">${p.potential}</span></td>
@@ -1473,9 +1279,7 @@ function renderRosterTab() {
                   <td class="num" style="color:var(--text-sub);">${statStr}</td>
                   <td>
                     <button class="btn-secondary btn-sm" onclick="openPlayerModal('${p.id}')">詳細</button>
-                    ${p.teamId === gameState.userTeamId ? `
-                      <button class="btn-secondary btn-sm" onclick="toggleSquad('${p.id}')">${p.squad==='1軍'?'二軍降格':'一軍昇格'}</button>
-                    ` : ''}
+                    ${p.teamId === gameState.userTeamId ? `<button class="btn-secondary btn-sm" onclick="toggleSquad('${p.id}')">${p.squad==='1軍'?'二軍':'一軍'}</button>` : ''}
                   </td>
                 </tr>
               `;
@@ -1483,7 +1287,6 @@ function renderRosterTab() {
           </tbody>
         </table>
       </div>
-      ${list.length > 120 ? `<div style="font-size:0.78rem; color:var(--text-sub); margin-top:8px;">※上位120名を表示しています。絞り込み検索をご利用ください。</div>` : ''}
     </div>
   `;
 }
@@ -1493,7 +1296,7 @@ function toggleSquad(playerId) {
   if (!p) return;
   const firstCount = gameState.players.filter(x => x.teamId === gameState.userTeamId && x.squad === '1軍').length;
   if (p.squad === '2軍' && firstCount >= 29) {
-    showToast('一軍登録枠の上限（29名）に達しています。先に誰かを二軍へ降格させてください。');
+    showToast('一軍登録枠の上限（29名）に達しています。');
     return;
   }
   p.squad = p.squad === '1軍' ? '2軍' : '1軍';
@@ -1503,21 +1306,15 @@ function toggleSquad(playerId) {
 }
 
 // ----------------------------------------------------------------------------
-// TAB 3: LINEUP & ROSTER MANAGEMENT (チーム編成)
+// TAB 3: LINEUP
 // ----------------------------------------------------------------------------
 function renderLineupTab() {
   const roster = gameState.players.filter(p => p.teamId === gameState.userTeamId);
   const lineup = gameState.lineups[gameState.userTeamId];
   const slots = [
-    { key: 'C', label: '捕手 (C)' },
-    { key: '1B', label: '一塁手 (1B)' },
-    { key: '2B', label: '二塁手 (2B)' },
-    { key: '3B', label: '三塁手 (3B)' },
-    { key: 'SS', label: '遊撃手 (SS)' },
-    { key: 'OF1', label: '左翼手 (LF)' },
-    { key: 'OF2', label: '中堅手 (CF)' },
-    { key: 'OF3', label: '右翼手 (RF)' },
-    { key: 'DH', label: '指名打者 (DH)' }
+    { key: 'C', label: '捕手 (C)' }, { key: '1B', label: '一塁手 (1B)' }, { key: '2B', label: '二塁手 (2B)' },
+    { key: '3B', label: '三塁手 (3B)' }, { key: 'SS', label: '遊撃手 (SS)' }, { key: 'OF1', label: '左翼手 (LF)' },
+    { key: 'OF2', label: '中堅手 (CF)' }, { key: 'OF3', label: '右翼手 (RF)' }, { key: 'DH', label: '指名打者 (DH)' }
   ];
 
   const hitters = roster.filter(p => p.pos !== 'SP' && p.pos !== 'RP').sort((a, b) => b.overall - a.overall);
@@ -1526,17 +1323,14 @@ function renderLineupTab() {
 
   return `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <div style="font-size:0.9rem; color:var(--text-sub);">ペナントレースで起用する基本スターティングメンバーと投手ローテーションを設定します。</div>
+      <div style="font-size:0.9rem; color:var(--text-sub);">スターティングオーダーと先発ローテーションを設定します。</div>
       <button class="btn-primary btn-sm" onclick="gameState.lineups[gameState.userTeamId] = buildAutoLineup(gameState.userTeamId, gameState.players); saveGame(); renderCurrentTab(); showToast('ベストオーダーを自動編成しました！');">
         ベストメンバー自動編成
       </button>
     </div>
-
     <div class="grid-2">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">野手スターティングオーダー</div>
-        </div>
+        <div class="card-header"><div class="card-title">野手スターティングオーダー</div></div>
         <div style="display:flex; flex-direction:column; gap:10px;">
           ${slots.map((slot, idx) => {
             const currentId = lineup.starters[slot.key];
@@ -1545,10 +1339,10 @@ function renderLineupTab() {
                 <div style="min-width:115px; font-weight:700; font-size:0.85rem;">
                   <span style="color:var(--accent); margin-right:6px;">${idx+1}番</span>${slot.label}
                 </div>
-                <select style="flex:1;" onchange="updateStarter('${slot.key}', this.value)">
+                <select style="flex:1;" onchange="gameState.lineups[gameState.userTeamId].starters['${slot.key}'] = this.value; saveGame();">
                   ${hitters.map(h => `
                     <option value="${h.id}" ${h.id === currentId ? 'selected' : ''}>
-                      ${h.name} [${POS_NAMES[h.pos]}] 総合${h.overall}(${getRank(h.overall)}) / 打${h.stats.contact} パ${h.stats.power}
+                      ${h.name} [${POS_NAMES[h.pos]}] 総合${h.overall}(${getRank(h.overall)})
                     </option>
                   `).join('')}
                 </select>
@@ -1560,19 +1354,17 @@ function renderLineupTab() {
 
       <div style="display:flex; flex-direction:column; gap:18px;">
         <div class="card">
-          <div class="card-header">
-            <div class="card-title">先発ローテーション (5枚)</div>
-          </div>
+          <div class="card-header"><div class="card-title">先発ローテーション (5枚)</div></div>
           <div style="display:flex; flex-direction:column; gap:10px;">
             ${[0,1,2,3,4].map(i => {
               const currentSp = lineup.rotation[i];
               return `
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#0f172a; padding:8px 12px; border-radius:6px;">
                   <div style="min-width:95px; font-weight:700; font-size:0.85rem;">第${i+1}先発</div>
-                  <select style="flex:1;" onchange="updateRotation(${i}, this.value)">
+                  <select style="flex:1;" onchange="gameState.lineups[gameState.userTeamId].rotation[${i}] = this.value; saveGame();">
                     ${sps.map(p => `
                       <option value="${p.id}" ${p.id === currentSp ? 'selected' : ''}>
-                        ${p.name} 総合${p.overall}(${getRank(p.overall)}) / 球速${p.stats.velocity}km スタ${p.stats.stamina}
+                        ${p.name} 総合${p.overall}(${getRank(p.overall)}) / 球速${p.stats.velocity}km
                       </option>
                     `).join('')}
                   </select>
@@ -1583,17 +1375,11 @@ function renderLineupTab() {
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <div class="card-title">抑え投手（クローザー）＆ 戦力外整理</div>
-          </div>
+          <div class="card-header"><div class="card-title">抑え投手 ＆ 戦力外整理</div></div>
           <div style="margin-bottom:14px;">
-            <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">守護神（抑え）</label>
+            <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">守護神（クローザー）</label>
             <select style="width:100%;" onchange="gameState.lineups[gameState.userTeamId].closerId = this.value; saveGame();">
-              ${rps.map(p => `
-                <option value="${p.id}" ${p.id === lineup.closerId ? 'selected' : ''}>
-                  ${p.name} 総合${p.overall}(${getRank(p.overall)}) / 奪三振${p.stats.strikeout}
-                </option>
-              `).join('')}
+              ${rps.map(p => `<option value="${p.id}" ${p.id === lineup.closerId ? 'selected' : ''}>${p.name} 総合${p.overall}(${getRank(p.overall)})</option>`).join('')}
             </select>
           </div>
           <div style="border-top:1px solid var(--border-color); padding-top:12px;">
@@ -1601,7 +1387,7 @@ function renderLineupTab() {
             <div style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
               ${roster.filter(p => p.squad === '2軍').map(p => `
                 <div style="display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:6px 10px; border-radius:6px; font-size:0.8rem;">
-                  <span>${p.name} (${POS_NAMES[p.pos]}・${p.age}歳・総合${p.overall}・${formatShortMoney(p.salary)})</span>
+                  <span>${p.name} (${POS_NAMES[p.pos]}・${p.age}歳・総合${p.overall})</span>
                   <button class="btn-danger btn-sm" onclick="releasePlayer('${p.id}')">戦力外</button>
                 </div>
               `).join('')}
@@ -1613,34 +1399,21 @@ function renderLineupTab() {
   `;
 }
 
-function updateStarter(slotKey, playerId) {
-  gameState.lineups[gameState.userTeamId].starters[slotKey] = playerId;
-  saveGame();
-}
-function updateRotation(index, playerId) {
-  gameState.lineups[gameState.userTeamId].rotation[index] = playerId;
-  saveGame();
-}
 function releasePlayer(playerId) {
   const roster = gameState.players.filter(p => p.teamId === gameState.userTeamId);
-  if (roster.length <= 22) {
-    showToast('最低支配下人数（22名）を下回るため戦力外通告できません。');
-    return;
-  }
+  if (roster.length <= 22) { showToast('最低支配下人数（22名）を下回るため戦力外通告できません。'); return; }
   const p = gameState.players.find(x => x.id === playerId);
   if (!p) return;
   gameState.players = gameState.players.filter(x => x.id !== playerId);
   const savedBudget = Math.round(p.salary * 0.5);
   gameState.teams[gameState.userTeamId].currentBudget += savedBudget;
   addNews(getShortDateString(), '戦力外通告', `${gameState.teams[gameState.userTeamId].short}が${p.name}(${POS_NAMES[p.pos]})に戦力外を通告。`);
-  saveGame();
-  updateTopbar();
-  renderCurrentTab();
+  saveGame(); updateTopbar(); renderCurrentTab();
   showToast(`${p.name}を自由契約とし、予算${formatShortMoney(savedBudget)}を確保しました。`);
 }
 
 // ----------------------------------------------------------------------------
-// TAB 4: TRADE NEGOTIATION (トレード交渉 - 最重要機能)
+// TAB 4: TRADE NEGOTIATION
 // ----------------------------------------------------------------------------
 function renderTradeTab() {
   const userTeam = gameState.teams[gameState.userTeamId];
@@ -1650,7 +1423,6 @@ function renderTradeTab() {
 
   const selectedUserObjs = userPlayers.filter(p => tradeState.userSelectedIds.includes(p.id));
   const selectedTargetObjs = targetPlayers.filter(p => tradeState.targetSelectedIds.includes(p.id));
-
   const resp = tradeState.lastResponse;
 
   return `
@@ -1662,7 +1434,7 @@ function renderTradeTab() {
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
           <label style="font-size:0.82rem; font-weight:700;">交渉相手球団:</label>
-          <select onchange="changeTradeTarget(this.value)" style="min-width:220px; font-weight:700;">
+          <select onchange="tradeState.targetTeamId=this.value; tradeState.targetSelectedIds=[]; tradeState.lastResponse=null; renderCurrentTab();" style="min-width:220px; font-weight:700;">
             ${TEAMS_MASTER.filter(t => t.id !== gameState.userTeamId).map(t => `
               <option value="${t.id}" ${t.id === tradeState.targetTeamId ? 'selected' : ''}>
                 ${t.name} (${t.league === userTeam.league ? '同一リーグ' : '交流戦リーグ'})
@@ -1680,7 +1452,6 @@ function renderTradeTab() {
       </div>
     </div>
 
-    <!-- 交渉テーブル -->
     <div class="card" style="margin-bottom:18px; border-color: var(--accent);">
       <div class="grid-3" style="align-items:center;">
         <div>
@@ -1709,9 +1480,6 @@ function renderTradeTab() {
           <button class="btn-primary" style="width:100%; padding:12px;" onclick="proposeTrade()" ${selectedTargetObjs.length === 0 ? 'disabled' : ''}>
             この条件でトレードを申し込む
           </button>
-          <div style="font-size:0.74rem; color:var(--text-sub); margin-top:6px;">
-            ${selectedUserObjs.length === 0 && tradeState.cashOffer > 0 && selectedTargetObjs.length === 1 ? '※金銭トレードとして交渉します' : '※複数人トレード対応'}
-          </div>
         </div>
 
         <div>
@@ -1738,9 +1506,7 @@ function renderTradeTab() {
           </div>
           <div class="gm-quote">「${resp.message}」</div>
           <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-            ${resp.status === 'accepted' ? `
-              <button class="btn-primary" style="background:#10b981;" onclick="executeTrade()">トレードを正式成立させる！</button>
-            ` : ''}
+            ${resp.status === 'accepted' ? `<button class="btn-primary" style="background:#10b981;" onclick="executeTrade()">トレードを正式成立させる！</button>` : ''}
             ${resp.status === 'counter' && resp.counterAction ? `
               <button class="btn-primary" style="background:#f59e0b; color:#0f172a;" onclick="acceptCounterOffer()">
                 逆提案を受け入れて条件を変更する（${resp.counterLabel}）
@@ -1751,17 +1517,12 @@ function renderTradeTab() {
       ` : ''}
     </div>
 
-    <!-- 両球団ロスター選択 -->
     <div class="grid-2">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">${userTeam.short} 選手一覧（放出候補を選択）</div>
-        </div>
+        <div class="card-header"><div class="card-title">${userTeam.short} 選手一覧（放出候補を選択）</div></div>
         <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
           <table>
-            <thead>
-              <tr><th>選択</th><th>選手名</th><th>守備</th><th>年齢</th><th>総合</th><th>将来</th><th>年俸</th></tr>
-            </thead>
+            <thead><tr><th>選択</th><th>選手名</th><th>守備</th><th>年齢</th><th>総合</th><th>将来</th><th>年俸</th></tr></thead>
             <tbody>
               ${userPlayers.map(p => {
                 const isSel = tradeState.userSelectedIds.includes(p.id);
@@ -1783,14 +1544,10 @@ function renderTradeTab() {
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">${targetTeam.short} 選手一覧（獲得希望を選択）</div>
-        </div>
+        <div class="card-header"><div class="card-title">${targetTeam.short} 選手一覧（獲得希望を選択）</div></div>
         <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
           <table>
-            <thead>
-              <tr><th>選択</th><th>選手名</th><th>守備</th><th>年齢</th><th>総合</th><th>将来</th><th>年俸</th></tr>
-            </thead>
+            <thead><tr><th>選択</th><th>選手名</th><th>守備</th><th>年齢</th><th>総合</th><th>将来</th><th>年俸</th></tr></thead>
             <tbody>
               ${targetPlayers.map(p => {
                 const isSel = tradeState.targetSelectedIds.includes(p.id);
@@ -1815,13 +1572,6 @@ function renderTradeTab() {
   `;
 }
 
-function changeTradeTarget(newTeamId) {
-  tradeState.targetTeamId = newTeamId;
-  tradeState.targetSelectedIds = [];
-  tradeState.lastResponse = null;
-  renderCurrentTab();
-}
-
 function toggleTradeUserPlayer(id) {
   const idx = tradeState.userSelectedIds.indexOf(id);
   if (idx >= 0) tradeState.userSelectedIds.splice(idx, 1);
@@ -1832,7 +1582,6 @@ function toggleTradeUserPlayer(id) {
   tradeState.lastResponse = null;
   renderCurrentTab();
 }
-
 function toggleTradeTargetPlayer(id) {
   const idx = tradeState.targetSelectedIds.indexOf(id);
   if (idx >= 0) tradeState.targetSelectedIds.splice(idx, 1);
@@ -1844,94 +1593,54 @@ function toggleTradeTargetPlayer(id) {
   renderCurrentTab();
 }
 
-// トレード評価アルゴリズム（多変量・現実的難易度）
 function evaluatePlayerTradeValue(player, perspectiveTeam, isAcquiring) {
   let val = Math.pow(player.overall / 10, 2.35) * 12;
-
-  // 将来性ボーナス（特に再建期球団は若手を高く評価）
   if (player.age <= 24) {
-    const potBonus = (player.potential - player.overall) * (perspectiveTeam.status === 'rebuilding' ? 2.4 : 1.5);
-    val += Math.max(0, potBonus);
+    val += Math.max(0, (player.potential - player.overall) * (perspectiveTeam.status === 'rebuilding' ? 2.4 : 1.5));
   } else if (player.age >= 33) {
     val *= 0.78;
   }
-
-  // 補強ポイント補正（相手球団の弱点ポジションなら価値上昇、余剰ポジションなら減額）
   if (isAcquiring) {
-    if (perspectiveTeam.needs.includes(player.pos)) {
-      val *= 1.24;
-    } else {
-      val *= 0.88;
-    }
+    val *= perspectiveTeam.needs.includes(player.pos) ? 1.24 : 0.88;
   } else {
-    // 放出側：自チームの主力・スターは簡単に出さない
-    if (player.overall >= 82) val *= 1.48;
-    else if (player.overall >= 76) val *= 1.22;
-    if (player.popularity >= 80) val *= 1.15;
+    if (player.overall >= 84) val *= 1.52;
+    else if (player.overall >= 78) val *= 1.24;
+    if (player.popularity >= 82) val *= 1.15;
   }
-
-  // 年俸コスパ（高年俸ベテランは引き取り手が限られる）
-  if (player.salary >= 30000 && player.overall < 80) {
-    val *= 0.80;
-  }
-
+  if (player.salary >= 32000 && player.overall < 81) val *= 0.80;
   return Math.round(val);
 }
 
 function proposeTrade() {
-  if (gameState.daysRemaining <= 0) {
-    showToast('交渉期間が終了しています。');
-    return;
-  }
+  if (gameState.daysRemaining <= 0) { showToast('交渉期間が終了しています。'); return; }
   const userTeam = gameState.teams[gameState.userTeamId];
   const targetTeam = gameState.teams[tradeState.targetTeamId];
   const offered = gameState.players.filter(p => tradeState.userSelectedIds.includes(p.id));
   const requested = gameState.players.filter(p => tradeState.targetSelectedIds.includes(p.id));
 
   if (requested.length === 0) return;
-  if (offered.length === 0 && tradeState.cashOffer === 0) {
-    showToast('放出選手または金銭を選択してください。');
-    return;
-  }
+  if (offered.length === 0 && tradeState.cashOffer === 0) { showToast('放出選手または金銭を選択してください。'); return; }
 
-  // 交渉に1日消費
   advanceDays(1);
 
-  // 価値計算（相手GM視点）
   let offeredValue = offered.reduce((sum, p) => sum + evaluatePlayerTradeValue(p, targetTeam, true), 0);
-  // 複数人出しの希薄化補正（雑魚3人＝エース1人を防止）
-  if (offered.length >= 2 && requested.length === 1) {
-    offeredValue = Math.round(offeredValue * 0.84);
-  }
-  // 金銭評価（1億円 ≒ 価値110）
+  if (offered.length >= 2 && requested.length === 1) offeredValue = Math.round(offeredValue * 0.84);
   offeredValue += Math.round((tradeState.cashOffer / 10000) * 110);
 
   let requestedValue = requested.reduce((sum, p) => sum + evaluatePlayerTradeValue(p, targetTeam, false), 0);
-
-  // 同一リーグペナルティ
-  if (userTeam.league === targetTeam.league) {
-    requestedValue = Math.round(requestedValue * 1.18);
-  }
+  if (userTeam.league === targetTeam.league) requestedValue = Math.round(requestedValue * 1.18);
 
   const ratio = offeredValue / Math.max(1, requestedValue);
   const needNames = targetTeam.needs.map(n => POS_NAMES[n]).join('や');
 
-  // 1. 承諾ライン
   if (ratio >= 0.98) {
     tradeState.lastResponse = {
       status: 'accepted',
       message: `提示いただいた条件は当球団の編成方針とも合致しています。現在の条件であれば合意可能です。正式締結に進みますか？`
     };
-  }
-  // 2. 逆提案（カウンターオファー）ライン（0.74 〜 0.97）
-  else if (ratio >= 0.74) {
-    // 相手が欲しがりそうな自軍選手を探す
-    const unofferedUserPlayers = gameState.players.filter(p =>
-      p.teamId === gameState.userTeamId && !tradeState.userSelectedIds.includes(p.id)
-    );
-    const preferredAdd = unofferedUserPlayers
-      .filter(p => targetTeam.needs.includes(p.pos) || p.age <= 24)
-      .sort((a, b) => b.overall - a.overall)[0];
+  } else if (ratio >= 0.74) {
+    const unofferedUserPlayers = gameState.players.filter(p => p.teamId === gameState.userTeamId && !tradeState.userSelectedIds.includes(p.id));
+    const preferredAdd = unofferedUserPlayers.filter(p => targetTeam.needs.includes(p.pos) || p.age <= 24).sort((a, b) => b.overall - a.overall)[0];
 
     if (preferredAdd && tradeState.userSelectedIds.length < 3) {
       tradeState.lastResponse = {
@@ -1954,40 +1663,24 @@ function proposeTrade() {
         message: `興味深い提案ですが、当球団としては${needNames}の補強を最優先しているため、今回の条件では見送らせていただきます。`
       };
     }
+  } else {
+    const starReq = requested.find(p => p.overall >= 82);
+    tradeState.lastResponse = {
+      status: 'rejected',
+      message: starReq
+        ? `${starReq.name}は当球団の顔であり、優勝への不可欠なピースです。この対価では到底放出できません。`
+        : `当球団は現在${needNames}の戦力強化を優先しています。提示されたパッケージとはニーズが噛み合いません。`
+    };
   }
-  // 3. 拒否ライン
-  else {
-    const starReq = requested.find(p => p.overall >= 80);
-    if (starReq) {
-      tradeState.lastResponse = {
-        status: 'rejected',
-        message: `${starReq.name}は当球団の顔であり、優勝への不可欠なピースです。この対価では到底放出できません。`
-      };
-    } else {
-      tradeState.lastResponse = {
-        status: 'rejected',
-        message: `当球団は現在${needNames}の戦力強化を優先しています。提示されたパッケージとはニーズが噛み合いません。`
-      };
-    }
-  }
-
   renderCurrentTab();
 }
 
 function acceptCounterOffer() {
   const resp = tradeState.lastResponse;
   if (!resp || !resp.counterAction) return;
-
-  if (resp.counterAction.type === 'addPlayer') {
-    tradeState.userSelectedIds.push(resp.counterAction.playerId);
-  } else if (resp.counterAction.type === 'setCash') {
-    tradeState.cashOffer = resp.counterAction.cash;
-  }
-
-  tradeState.lastResponse = {
-    status: 'accepted',
-    message: 'ご決断ありがとうございます。この条件で正式にトレードを成立させましょう！'
-  };
+  if (resp.counterAction.type === 'addPlayer') tradeState.userSelectedIds.push(resp.counterAction.playerId);
+  else if (resp.counterAction.type === 'setCash') tradeState.cashOffer = resp.counterAction.cash;
+  tradeState.lastResponse = { status: 'accepted', message: 'ご決断ありがとうございます。この条件で正式にトレードを成立させましょう！' };
   renderCurrentTab();
 }
 
@@ -1997,31 +1690,21 @@ function executeTrade() {
   const offered = gameState.players.filter(p => tradeState.userSelectedIds.includes(p.id));
   const requested = gameState.players.filter(p => tradeState.targetSelectedIds.includes(p.id));
 
-  if (userTeam.currentBudget < tradeState.cashOffer) {
-    showToast('補強予算が不足しています。');
-    return;
-  }
+  if (userTeam.currentBudget < tradeState.cashOffer) { showToast('補強予算が不足しています。'); return; }
 
-  // 選手移籍処理
   offered.forEach(p => { p.teamId = targetTeam.id; });
   requested.forEach(p => { p.teamId = userTeam.id; p.squad = '1軍'; });
 
-  // 金銭移動
   userTeam.currentBudget -= tradeState.cashOffer;
   targetTeam.currentBudget += tradeState.cashOffer;
 
-  // 人気選手放出時のファン支持率変動
-  const lostPopStar = offered.find(p => p.popularity >= 80);
+  const lostPopStar = offered.find(p => p.popularity >= 82);
   if (lostPopStar) {
     userTeam.fanSupport = clamp(userTeam.fanSupport - 6, 20, 100);
     showToast(`人気選手・${lostPopStar.name}の放出によりファン支持率が低下しました。`);
   }
-  const gotStar = requested.find(p => p.overall >= 80);
-  if (gotStar) {
-    userTeam.fanSupport = clamp(userTeam.fanSupport + 5, 20, 100);
-  }
+  if (requested.find(p => p.overall >= 82)) userTeam.fanSupport = clamp(userTeam.fanSupport + 5, 20, 100);
 
-  // スタメン自動再構築
   gameState.lineups[userTeam.id] = buildAutoLineup(userTeam.id, gameState.players);
   gameState.lineups[targetTeam.id] = buildAutoLineup(targetTeam.id, gameState.players);
 
@@ -2034,25 +1717,21 @@ function executeTrade() {
   tradeState.cashOffer = 0;
   tradeState.lastResponse = null;
 
-  saveGame();
-  updateTopbar();
-  renderCurrentTab();
+  saveGame(); updateTopbar(); renderCurrentTab();
   showToast(`トレードが成立しました！${reqText}が加入！`);
 }
 
 // ----------------------------------------------------------------------------
-// TAB 5: FA MARKET (FA市場)
+// TAB 5: FA MARKET
 // ----------------------------------------------------------------------------
 function renderFATab() {
   const userTeam = gameState.teams[gameState.userTeamId];
-
   return `
-    <div class="card" style="margin-bottom:16px;">
+    <div class="card">
       <div class="card-header">
         <div class="card-title">FA（フリーエージェント）市場 (${gameState.faPlayers.length}名)</div>
-        <span style="font-size:0.8rem; color:var(--text-sub);">年俸・契約年数・起用方針を提示して交渉します。ランク上位選手の獲得時は金銭補償（推定年俸の50%）が発生します。</span>
+        <span style="font-size:0.8rem; color:var(--text-sub);">年俸・契約年数・起用方針を提示して交渉します（上位ランク獲得時は金銭補償発生）。</span>
       </div>
-
       ${gameState.faPlayers.length === 0 ? `<p style="color:var(--text-sub); padding:20px 0;">今オフのFA宣言選手はすべて去就が決定しました。</p>` : `
         <div class="grid-2">
           ${gameState.faPlayers.map(p => `
@@ -2063,20 +1742,16 @@ function renderFATab() {
                   <strong style="font-size:1.05rem; margin-left:6px;">${p.name}</strong>
                   <span style="font-size:0.8rem; color:var(--text-sub);">(${p.age}歳)</span>
                 </div>
-                <div class="num" style="font-size:1.1rem; font-weight:900;">
-                  総合 <span class="rank-${getRank(p.overall)}">${p.overall} (${getRank(p.overall)})</span>
-                </div>
+                <div class="num" style="font-size:1.1rem; font-weight:900;">総合 <span class="rank-${getRank(p.overall)}">${p.overall} (${getRank(p.overall)})</span></div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.78rem; color:var(--text-sub); margin-bottom:10px;">
                 <span>価値観: <strong style="color:#fbbf24;">${p.faPreference}</strong></span>
                 <span>希望条件: <strong>${formatShortMoney(p.desiredSalary)} × ${p.desiredYears}年</strong></span>
-                <span>競合球団数: <strong style="color:#f87171;">${p.faCompetingTeams}球団</strong></span>
+                <span>競合: <strong style="color:#f87171;">${p.faCompetingTeams}球団</strong></span>
               </div>
               <div style="display:flex; gap:8px; justify-content:flex-end;">
                 <button class="btn-secondary btn-sm" onclick="openPlayerModal('${p.id}', 'FA')">能力詳細</button>
-                <button class="btn-primary btn-sm" onclick="openFANegotiationModal('${p.id}')" ${userTeam.currentBudget < p.salary ? 'disabled' : ''}>
-                  獲得交渉へ
-                </button>
+                <button class="btn-primary btn-sm" onclick="openFANegotiationModal('${p.id}')" ${userTeam.currentBudget < p.salary ? 'disabled' : ''}>獲得交渉へ</button>
               </div>
             </div>
           `).join('')}
@@ -2090,19 +1765,16 @@ function openFANegotiationModal(faId) {
   const p = gameState.faPlayers.find(x => x.id === faId);
   const userTeam = gameState.teams[gameState.userTeamId];
   if (!p) return;
-
   const compFee = p.overall >= 76 ? Math.round(p.salary * 0.5) : 0;
 
-  const panel = document.getElementById('modal-panel');
-  panel.innerHTML = `
+  document.getElementById('modal-panel').innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
       <h3>FA獲得交渉：${p.name} (${POS_NAMES[p.pos]}・${p.age}歳)</h3>
       <button class="btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
     </div>
     <div style="background:#0f172a; padding:12px; border-radius:8px; margin-bottom:14px; font-size:0.84rem;">
-      <div>選手の価値観: <strong style="color:#fbbf24;">${p.faPreference}</strong> ｜ 競合: <strong>${p.faCompetingTeams}球団</strong></div>
-      <div>希望目安: 年俸 ${formatMoney(p.desiredSalary)} / ${p.desiredYears}年契約</div>
-      ${compFee > 0 ? `<div style="color:#fca5a5; margin-top:4px;">※FA補償対象選手のため、獲得成立時に金銭補償 ${formatShortMoney(compFee)} が別途必要です。</div>` : ''}
+      <div>価値観: <strong style="color:#fbbf24;">${p.faPreference}</strong> ｜ 希望目安: ${formatMoney(p.desiredSalary)} / ${p.desiredYears}年</div>
+      ${compFee > 0 ? `<div style="color:#fca5a5; margin-top:4px;">※金銭補償 ${formatShortMoney(compFee)} が別途必要です。</div>` : ''}
     </div>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <div>
@@ -2112,14 +1784,13 @@ function openFANegotiationModal(faId) {
       <div>
         <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">契約年数</label>
         <select id="fa-offer-years" style="width:100%;">
-          <option value="1">1年契約</option>
-          <option value="2" ${p.desiredYears===2?'selected':''}>2年契約</option>
-          <option value="3" ${p.desiredYears===3?'selected':''}>3年契約</option>
-          <option value="4" ${p.desiredYears>=4?'selected':''}>4年契約</option>
+          <option value="2">2年契約</option>
+          <option value="3" selected>3年契約</option>
+          <option value="4">4年契約</option>
         </select>
       </div>
       <div>
-        <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">起用方針・背番号</label>
+        <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">起用方針</label>
         <select id="fa-offer-role" style="width:100%;">
           <option value="core">主力レギュラー・エース格確約 ＋ 一桁背番号提示</option>
           <option value="compete">一軍戦力として競争起用</option>
@@ -2135,30 +1806,21 @@ function submitFAOffer(faId) {
   const p = gameState.faPlayers.find(x => x.id === faId);
   const userTeam = gameState.teams[gameState.userTeamId];
   const power = evaluateTeamPower(gameState.userTeamId, gameState.players);
-
   const offerSalary = Number(document.getElementById('fa-offer-salary').value);
   const offerYears = Number(document.getElementById('fa-offer-years').value);
   const offerRole = document.getElementById('fa-offer-role').value;
   const compFee = p.overall >= 76 ? Math.round(p.salary * 0.5) : 0;
 
-  if (offerSalary + compFee > userTeam.currentBudget) {
-    showToast('補強予算（年俸＋FA補償金）が不足しています。');
-    return;
-  }
-
+  if (offerSalary + compFee > userTeam.currentBudget) { showToast('補強予算が不足しています。'); return; }
   closeModal();
   advanceDays(2);
 
-  // 納得度スコア計算
-  let score = (offerSalary / p.desiredSalary) * 65 + (offerYears / p.desiredYears) * 15;
-  if (offerRole === 'core') score += 10;
+  let score = (offerSalary / p.desiredSalary) * 65 + (offerYears / p.desiredYears) * 15 + (offerRole === 'core' ? 10 : 0);
   if (p.faPreference === '金銭重視' && offerSalary >= p.desiredSalary * 1.1) score += 15;
-  if (p.faPreference === '優勝重視' && power.total >= 74) score += 15;
+  if (p.faPreference === '優勝重視' && power.total >= 76) score += 15;
   if (p.faPreference === '出場機会重視' && offerRole === 'core') score += 15;
 
-  const threshold = 85 + p.faCompetingTeams * 4;
-
-  if (score >= threshold) {
+  if (score >= 85 + p.faCompetingTeams * 4) {
     gameState.faPlayers = gameState.faPlayers.filter(x => x.id !== p.id);
     p.teamId = userTeam.id;
     p.salary = offerSalary;
@@ -2168,19 +1830,16 @@ function submitFAOffer(faId) {
     userTeam.currentBudget -= (offerSalary + compFee);
     userTeam.fanSupport = clamp(userTeam.fanSupport + 7, 20, 100);
     gameState.lineups[userTeam.id] = buildAutoLineup(userTeam.id, gameState.players);
-
-    addNews(getShortDateString(), 'FA獲得成功', `${userTeam.short}がFA市場の目玉・${p.name}(${POS_NAMES[p.pos]})の獲得に成功！`);
-    saveGame();
-    updateTopbar();
-    renderCurrentTab();
+    addNews(getShortDateString(), 'FA獲得成功', `${userTeam.short}がFA市場の${p.name}(${POS_NAMES[p.pos]})の獲得に成功！`);
+    saveGame(); updateTopbar(); renderCurrentTab();
     showToast(`交渉成立！${p.name}の入団が決まりました！`);
   } else {
-    showToast(`${p.name}は他球団の条件とも比較しており、保留となりました（より高い年俸や起用条件が必要です）。`);
+    showToast(`${p.name}は他球団の条件とも比較しており保留となりました（さらに好条件が必要です）。`);
   }
 }
 
 // ----------------------------------------------------------------------------
-// TAB 6: FOREIGN MARKET (外国人選手補強)
+// TAB 6: FOREIGN MARKET
 // ----------------------------------------------------------------------------
 function renderForeignTab() {
   const userTeam = gameState.teams[gameState.userTeamId];
@@ -2190,17 +1849,13 @@ function renderForeignTab() {
     <div class="card">
       <div class="card-header">
         <div class="card-title">海外スカウト・新外国人市場 (${gameState.foreignPlayers.length}名)</div>
-        <span style="font-size:0.8rem; color:var(--text-sub);">自球団の外国人枠: <strong>${currentForeigns} / 4名</strong> ｜ スカウト派遣（2日経過）で隠れた能力と適応力が判明します。</span>
+        <span style="font-size:0.8rem; color:var(--text-sub);">外国人枠: <strong>${currentForeigns} / 4名</strong> ｜ スカウト派遣（2日経過）で隠れた能力が判明します。</span>
       </div>
-
       <div class="grid-2">
         ${gameState.foreignPlayers.map(p => {
-          const isScouted = p.scoutLevel >= 1;
-          const isDeepScouted = p.scoutLevel >= 2;
-          const displayOvr = isDeepScouted ? `${p.overall} (${getRank(p.overall)})`
-                           : isScouted ? `${p.overall - 4}〜${p.overall + 4}`
-                           : '?? (未調査)';
-          const displayAdapt = isDeepScouted ? `${p.adaptability}%` : isScouted ? (p.adaptability >= 70 ? '高い' : '標準') : '不明';
+          const displayOvr = p.scoutLevel >= 2 ? `${p.overall} (${getRank(p.overall)})`
+                           : p.scoutLevel === 1 ? `${p.overall - 4}〜${p.overall + 4}` : '?? (未調査)';
+          const displayAdapt = p.scoutLevel >= 2 ? `${p.adaptability}%` : p.scoutLevel === 1 ? (p.adaptability >= 70 ? '高い' : '標準') : '不明';
 
           return `
             <div style="background:#0f172a; border:1px solid var(--border-color); border-radius:8px; padding:14px;">
@@ -2213,15 +1868,11 @@ function renderForeignTab() {
                 </div>
                 <div class="num" style="font-weight:800; color:#c084fc;">推定 ${formatShortMoney(p.salary)}</div>
               </div>
-
               <p style="font-size:0.8rem; color:#cbd5e1; margin-bottom:8px;">${p.scoutNote}</p>
-
               <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.78rem; color:var(--text-sub); margin-bottom:10px; background:#172033; padding:6px 10px; border-radius:6px;">
                 <span>スカウト評価: <strong style="color:#fff;">${displayOvr}</strong></span>
                 <span>日本適応力: <strong style="color:#34d399;">${displayAdapt}</strong></span>
-                <span>調査段階: <strong>${p.scoutLevel === 0 ? '未調査' : p.scoutLevel === 1 ? '一次調査済' : '徹底調査完了'}</strong></span>
               </div>
-
               <div style="display:flex; gap:8px; justify-content:flex-end;">
                 <button class="btn-secondary btn-sm" onclick="scoutForeignPlayer('${p.id}')" ${p.scoutLevel >= 2 || gameState.daysRemaining < 2 ? 'disabled' : ''}>
                   ${p.scoutLevel === 0 ? '現地視察派遣 (2日)' : '徹底調査 (2日)'}
@@ -2250,7 +1901,6 @@ function signForeignPlayer(id) {
   const p = gameState.foreignPlayers.find(x => x.id === id);
   const userTeam = gameState.teams[gameState.userTeamId];
   const currentForeigns = gameState.players.filter(x => x.teamId === userTeam.id && x.isForeign).length;
-
   if (!p || currentForeigns >= 4 || userTeam.currentBudget < p.salary) return;
 
   gameState.foreignPlayers = gameState.foreignPlayers.filter(x => x.id !== id);
@@ -2266,7 +1916,7 @@ function signForeignPlayer(id) {
 }
 
 // ----------------------------------------------------------------------------
-// TAB 7: DRAFT & CONTRACT RENEWAL (ドラフト・契約更改)
+// TAB 7: DRAFT & CONTRACT
 // ----------------------------------------------------------------------------
 function renderDraftTab() {
   const userTeam = gameState.teams[gameState.userTeamId];
@@ -2277,13 +1927,10 @@ function renderDraftTab() {
       <div class="card">
         <div class="card-header">
           <div class="card-title">新人ドラフト会議（残り指名枠: ${gameState.draftPicksRemaining}名）</div>
-          <span style="font-size:0.76rem; color:var(--text-sub);">将来性の高い若手有望株を獲得</span>
         </div>
         <div class="table-wrap" style="max-height:460px; overflow-y:auto;">
           <table>
-            <thead>
-              <tr><th>区分</th><th>選手名</th><th>守備</th><th>現在</th><th>将来性</th><th>契約金</th><th>指名</th></tr>
-            </thead>
+            <thead><tr><th>区分</th><th>選手名</th><th>守備</th><th>現在</th><th>将来性</th><th>契約金</th><th>指名</th></tr></thead>
             <tbody>
               ${gameState.draftProspects.map(p => `
                 <tr>
@@ -2294,9 +1941,7 @@ function renderDraftTab() {
                   <td class="num"><strong class="rank-${getRank(p.potential)}">${p.potential} (${getRank(p.potential)})</strong></td>
                   <td class="num">${formatShortMoney(p.contractBonus)}</td>
                   <td>
-                    <button class="btn-primary btn-sm" onclick="draftPlayer('${p.id}')" ${gameState.draftPicksRemaining <= 0 || userTeam.currentBudget < p.contractBonus ? 'disabled' : ''}>
-                      指名
-                    </button>
+                    <button class="btn-primary btn-sm" onclick="draftPlayer('${p.id}')" ${gameState.draftPicksRemaining <= 0 || userTeam.currentBudget < p.contractBonus ? 'disabled' : ''}>指名</button>
                   </td>
                 </tr>
               `).join('')}
@@ -2306,15 +1951,10 @@ function renderDraftTab() {
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">契約更改・年俸交渉（主力選手）</div>
-          <span style="font-size:0.76rem; color:var(--text-sub);">昇給提示でモチベーション＆信頼度UP</span>
-        </div>
+        <div class="card-header"><div class="card-title">契約更改・年俸交渉（主力選手）</div></div>
         <div class="table-wrap" style="max-height:460px; overflow-y:auto;">
           <table>
-            <thead>
-              <tr><th>選手名</th><th>総合</th><th>現在年俸</th><th>契約</th><th>交渉</th></tr>
-            </thead>
+            <thead><tr><th>選手名</th><th>総合</th><th>現在年俸</th><th>契約</th><th>交渉</th></tr></thead>
             <tbody>
               ${roster.slice(0, 16).map(p => `
                 <tr>
@@ -2323,9 +1963,7 @@ function renderDraftTab() {
                   <td class="num">${formatShortMoney(p.salary)}</td>
                   <td class="num">${p.contractYears}年</td>
                   <td>
-                    <button class="btn-secondary btn-sm" onclick="renewContract('${p.id}', 1.15)" ${userTeam.currentBudget < Math.round(p.salary*0.15) ? 'disabled' : ''}>
-                      +15%複数年
-                    </button>
+                    <button class="btn-secondary btn-sm" onclick="renewContract('${p.id}', 1.15)" ${userTeam.currentBudget < Math.round(p.salary*0.15) ? 'disabled' : ''}>+15%複数年</button>
                   </td>
                 </tr>
               `).join('')}
@@ -2351,9 +1989,7 @@ function draftPlayer(id) {
   gameState.draftPicksRemaining--;
 
   addNews(getShortDateString(), 'ドラフト指名', `${userTeam.short}が${p.category}の逸材・${p.name}(${POS_NAMES[p.pos]})をドラフト指名！`);
-  saveGame();
-  updateTopbar();
-  renderCurrentTab();
+  saveGame(); updateTopbar(); renderCurrentTab();
   showToast(`ドラフト指名成功！${p.name}が入団しました。`);
 }
 
@@ -2368,9 +2004,7 @@ function renewContract(playerId, rate) {
   p.contractYears = Math.min(4, p.contractYears + 2);
   userTeam.currentBudget -= diff;
   userTeam.boardTrust = clamp(userTeam.boardTrust + 1, 0, 100);
-  saveGame();
-  updateTopbar();
-  renderCurrentTab();
+  saveGame(); updateTopbar(); renderCurrentTab();
   showToast(`${p.name}が年俸${formatShortMoney(p.salary)}の${p.contractYears}年契約でサインしました！`);
 }
 
@@ -2395,7 +2029,7 @@ function renderNewsTab() {
 }
 
 // ----------------------------------------------------------------------------
-// TAB 9: PENNANT RACE SIMULATION (143試合＋CS＋日本シリーズ)
+// TAB 9: PENNANT SIMULATION
 // ----------------------------------------------------------------------------
 function renderPennantTab() {
   const userTeam = gameState.teams[gameState.userTeamId];
@@ -2408,7 +2042,7 @@ function renderPennantTab() {
         <h2 style="font-size:1.7rem; font-weight:900; margin-bottom:10px;">${userTeam.name} 143試合ペナントレース開幕</h2>
         <p style="color:var(--text-sub); max-width:620px; margin:0 auto 22px;">
           残り交渉日数：<strong>${gameState.daysRemaining}日</strong> ｜ 現在のチーム総合戦力：<strong class="num">${power.total} (${getRank(power.total)})</strong><br>
-          ペナントレースを開幕すると、選手能力・投手ローテーション・守備力・選手層・怪我や調子の波を反映した143試合およびクライマックスシリーズ・日本シリーズが一括シミュレーションされます。
+          ペナントレースを開幕すると、選手能力・投手ローテーション・守備力・控え層・調子の波を反映した143試合およびクライマックスシリーズ・日本シリーズが一括シミュレーションされます。
         </p>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
           ${gameState.daysRemaining > 0 ? `<button class="btn-secondary" onclick="switchTab('home')">まだ補強を続ける（残${gameState.daysRemaining}日）</button>` : ''}
@@ -2442,18 +2076,13 @@ function renderPennantTab() {
     <div class="grid-2" style="margin-bottom:18px;">
       ${['Central', 'Pacific'].map(lg => {
         const rows = res.standings[lg];
-        const leaderW = rows[0].w;
-        const leaderL = rows[0].l;
+        const leaderW = rows[0].w, leaderL = rows[0].l;
         return `
           <div class="card">
-            <div class="card-header">
-              <div class="card-title">${lg === 'Central' ? 'セントラル・リーグ' : 'パシフィック・リーグ'} 最終順位表</div>
-            </div>
+            <div class="card-header"><div class="card-title">${lg === 'Central' ? 'セントラル・リーグ' : 'パシフィック・リーグ'} 最終順位表</div></div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>順位</th><th>球団</th><th>勝</th><th>敗</th><th>分</th><th>勝率</th><th>差</th><th>チーム打率</th><th>防御率</th></tr>
-                </thead>
+                <thead><tr><th>順位</th><th>球団</th><th>勝</th><th>敗</th><th>分</th><th>勝率</th><th>差</th><th>打率</th><th>防御率</th></tr></thead>
                 <tbody>
                   ${rows.map((r, i) => {
                     const gb = i === 0 ? '-' : (((leaderW - r.w) + (r.l - leaderL)) / 2).toFixed(1);
@@ -2462,13 +2091,9 @@ function renderPennantTab() {
                       <tr class="${isUser ? 'selected-row' : ''}">
                         <td class="num"><strong>${i+1}</strong></td>
                         <td><strong>${r.teamShort}</strong> ${isUser ? '<span class="badge badge-first">自球団</span>' : ''}</td>
-                        <td class="num">${r.w}</td>
-                        <td class="num">${r.l}</td>
-                        <td class="num">${r.d}</td>
-                        <td class="num">${r.pct.toFixed(3).slice(1)}</td>
-                        <td class="num">${gb}</td>
-                        <td class="num">${r.teamAvg.toFixed(3).slice(1)}</td>
-                        <td class="num">${r.teamEra.toFixed(2)}</td>
+                        <td class="num">${r.w}</td><td class="num">${r.l}</td><td class="num">${r.d}</td>
+                        <td class="num">${r.pct.toFixed(3).slice(1)}</td><td class="num">${gb}</td>
+                        <td class="num">${r.teamAvg.toFixed(3).slice(1)}</td><td class="num">${r.teamEra.toFixed(2)}</td>
                       </tr>
                     `;
                   }).join('')}
@@ -2482,11 +2107,11 @@ function renderPennantTab() {
 
     <div class="grid-2">
       <div class="card">
-        <div class="card-header"><div class="card-title">ポストシーズン結果（CS・日本シリーズ）</div></div>
+        <div class="card-header"><div class="card-title">ポストシーズン結果</div></div>
         <div style="display:flex; flex-direction:column; gap:8px; font-size:0.86rem;">
           <div style="background:#0f172a; padding:10px; border-radius:6px;"><strong>セ・CSファイナル：</strong>${res.csCentral}</div>
           <div style="background:#0f172a; padding:10px; border-radius:6px;"><strong>パ・CSファイナル：</strong>${res.csPacific}</div>
-          <div style="background:#0f172a; padding:10px; border-radius:6px; border-left:4px solid #facc15;"><strong>SMBC日本シリーズ：</strong>${res.japanSeriesDetail}</div>
+          <div style="background:#0f172a; padding:10px; border-radius:6px; border-left:4px solid #facc15;"><strong>日本シリーズ：</strong>${res.japanSeriesDetail}</div>
         </div>
       </div>
 
@@ -2511,42 +2136,30 @@ function runPennantSimulation() {
 
   TEAMS_MASTER.forEach(t => {
     const pwr = evaluateTeamPower(t.id, gameState.players);
-    // シーズン中の調子・怪我・采配の揺らぎ（強いチームでも絶対優勝ではない設計）
     const seasonLuck = (Math.random() * 14 - 7);
     const effectiveStrength = pwr.total + seasonLuck;
-
-    // 勝率目安: 戦力72で.500、1ポイントあたり約0.013変動
-    const winProb = clamp(0.500 + (effectiveStrength - 70) * 0.0145, 0.310, 0.690);
+    const winProb = clamp(0.500 + (effectiveStrength - 76) * 0.015, 0.310, 0.690);
     const draws = rand(2, 7);
     const decidedGames = 143 - draws;
     let wins = 0;
-    for (let g = 0; g < decidedGames; g++) {
-      if (Math.random() < winProb) wins++;
-    }
+    for (let g = 0; g < decidedGames; g++) if (Math.random() < winProb) wins++;
     const losses = decidedGames - wins;
-    const pct = wins / (wins + losses);
-
-    const teamAvg = Number((0.215 + (pwr.hitting - 50) * 0.0014 + (Math.random() * 0.012 - 0.006)).toFixed(3));
-    const teamEra = Number((4.60 - ((pwr.spPower + pwr.rpPower)/2 - 50) * 0.042 + (Math.random() * 0.3 - 0.15)).toFixed(2));
 
     teamStats[t.id] = {
       teamId: t.id, teamShort: t.short, league: t.league,
-      w: wins, l: losses, d: draws, pct, teamAvg, teamEra, pwr
+      w: wins, l: losses, d: draws, pct: wins / (wins + losses),
+      teamAvg: Number((0.220 + (pwr.hitting - 55) * 0.0014 + (Math.random() * 0.012 - 0.006)).toFixed(3)),
+      teamEra: Number((4.50 - ((pwr.spPower + pwr.rpPower)/2 - 55) * 0.042 + (Math.random() * 0.3 - 0.15)).toFixed(2))
     };
   });
 
-  // 個人成績シミュレーション
-  const allHitters = [];
-  const allPitchers = [];
-
+  const allHitters = [], allPitchers = [];
   gameState.players.forEach(p => {
     const tInfo = teamStats[p.teamId];
     if (!tInfo) return;
     const isFirst = p.squad === '1軍';
-    const games = isFirst ? rand(105, 143) : rand(5, 45);
-
     if (p.pos === 'SP' || p.pos === 'RP') {
-      const pGames = p.pos === 'SP' ? (isFirst ? rand(20, 27) : rand(2, 10)) : (isFirst ? rand(42, 66) : rand(5, 22));
+      const pGames = p.pos === 'SP' ? (isFirst ? rand(20, 27) : rand(2, 10)) : (isFirst ? rand(42, 65) : rand(5, 22));
       const era = Number(Math.max(1.45, 4.95 - (p.overall - 50) * 0.062 + (Math.random() * 0.8 - 0.4)).toFixed(2));
       const wins = p.pos === 'SP' ? Math.max(0, Math.round((pGames * 0.48) * (tInfo.pct / 0.5) + rand(-2, 3))) : rand(0, 6);
       const losses = p.pos === 'SP' ? Math.max(0, Math.round(pGames * 0.35 - (wins * 0.25) + rand(0, 3))) : rand(0, 5);
@@ -2554,6 +2167,7 @@ function runPennantSimulation() {
       p.pastStats = { games: pGames, wins, losses, saves, era };
       if (isFirst) allPitchers.push({ ...p, teamShort: tInfo.teamShort });
     } else {
+      const games = isFirst ? rand(105, 143) : rand(5, 45);
       const avg = Number(clamp(0.195 + (p.stats.contact - 48) * 0.0024 + (Math.random() * 0.036 - 0.018), 0.175, 0.355).toFixed(3));
       const hr = isFirst ? Math.max(0, Math.round((p.stats.power - 45) * 0.65 + rand(-4, 7))) : rand(0, 4);
       const rbi = isFirst ? Math.max(8, Math.round(hr * 2.2 + (avg - 0.200) * 320 + rand(-6, 12))) : rand(1, 15);
@@ -2565,14 +2179,11 @@ function runPennantSimulation() {
 
   const centralRows = Object.values(teamStats).filter(x => x.league === 'Central').sort((a, b) => b.pct - a.pct);
   const pacificRows = Object.values(teamStats).filter(x => x.league === 'Pacific').sort((a, b) => b.pct - a.pct);
-
-  // ポストシーズン
   const cChamp = Math.random() < 0.65 ? centralRows[0] : centralRows[1];
   const pChamp = Math.random() < 0.65 ? pacificRows[0] : pacificRows[1];
   const jsWinner = Math.random() < 0.5 ? cChamp : pChamp;
   const jsLoser = jsWinner.teamId === cChamp.teamId ? pChamp : cChamp;
 
-  // タイトルホルダー選出
   const battingKing = [...allHitters].sort((a, b) => b.pastStats.avg - a.pastStats.avg)[0];
   const hrKing = [...allHitters].sort((a, b) => b.pastStats.hr - a.pastStats.hr)[0];
   const rbiKing = [...allHitters].sort((a, b) => b.pastStats.rbi - a.pastStats.rbi)[0];
@@ -2587,22 +2198,17 @@ function runPennantSimulation() {
 
   let gmGrade = 'B', gmComment = 'Aクラス入りを果たし、補強の成果が随所に表れたシーズンとなりました。';
   if (jsWinner.teamId === userTeam.id) {
-    gmGrade = 'SSS';
-    gmComment = '見事な手腕で日本一を達成！オフの補強戦略が完璧に噛み合いました。';
+    gmGrade = 'SSS'; gmComment = '見事な手腕で日本一を達成！オフの補強戦略が完璧に噛み合いました。';
     userTeam.fanSupport = clamp(userTeam.fanSupport + 12, 0, 100);
     userTeam.boardTrust = clamp(userTeam.boardTrust + 15, 0, 100);
   } else if (userLeagueRank === 1) {
-    gmGrade = 'S';
-    gmComment = '悲願のリーグ優勝を達成！フロントの補強と現場の起用が見事に融合しました。';
+    gmGrade = 'S'; gmComment = '悲願のリーグ優勝を達成！フロントの補強と現場の起用が見事に融合しました。';
     userTeam.fanSupport = clamp(userTeam.fanSupport + 8, 0, 100);
     userTeam.boardTrust = clamp(userTeam.boardTrust + 10, 0, 100);
   } else if (userLeagueRank <= 3) {
-    gmGrade = 'A';
-    gmComment = 'クライマックスシリーズ進出を果たし、優勝争いを盛り上げました。';
-    userTeam.fanSupport = clamp(userTeam.fanSupport + 3, 0, 100);
+    gmGrade = 'A'; gmComment = 'クライマックスシリーズ進出を果たし、優勝争いを盛り上げました。';
   } else if (userLeagueRank === 6) {
-    gmGrade = 'D';
-    gmComment = '無念の最下位に沈みました。来オフは抜本的な戦力テコ入れが求められます。';
+    gmGrade = 'D'; gmComment = '無念の最下位に沈みました。来オフは抜本的な戦力テコ入れが求められます。';
     userTeam.fanSupport = clamp(userTeam.fanSupport - 8, 20, 100);
     userTeam.boardTrust = clamp(userTeam.boardTrust - 10, 20, 100);
   }
@@ -2614,10 +2220,7 @@ function runPennantSimulation() {
     csPacific: `${pChamp.teamShort}がCSを制し日本シリーズ進出！`,
     japanSeriesWinner: jsWinner.teamShort,
     japanSeriesDetail: `${jsWinner.teamShort}が4勝${rand(1,3)}敗で${jsLoser.teamShort}を下し日本一！`,
-    userLeagueRank,
-    userRecord,
-    gmGrade,
-    gmComment,
+    userLeagueRank, userRecord, gmGrade, gmComment,
     titles: [
       { title: '首位打者', playerName: battingKing.name, teamShort: battingKing.teamShort, value: battingKing.pastStats.avg.toFixed(3) },
       { title: '本塁打王', playerName: hrKing.name, teamShort: hrKing.teamShort, value: `${hrKing.pastStats.hr}本` },
@@ -2627,37 +2230,26 @@ function runPennantSimulation() {
       { title: '最多セーブ', playerName: saveKing.name, teamShort: saveKing.teamShort, value: `${saveKing.pastStats.saves}S` }
     ]
   };
-
-  saveGame();
-  updateTopbar();
-  renderCurrentTab();
+  saveGame(); updateTopbar(); renderCurrentTab();
 }
 
-// 翌年のオフシーズンへ移行（年齢加算・成長と衰え・新規市場生成）
 function proceedToNextOffseason() {
   gameState.year += 1;
   gameState.daysRemaining = 60;
   gameState.draftPicksRemaining = 3;
   gameState.lastPennantResult = null;
 
-  // 全選手の加齢・成長・衰え・契約年数減少
   gameState.players.forEach(p => {
     p.age += 1;
     p.contractYears = Math.max(1, p.contractYears - 1);
-    if (p.age <= 25) {
-      const growth = rand(1, 5);
-      p.overall = clamp(p.overall + growth, 40, p.potential);
-    } else if (p.age >= 32) {
-      const decline = rand(1, 4);
-      p.overall = clamp(p.overall - decline, 40, 95);
-    }
+    if (p.age <= 25) p.overall = clamp(p.overall + rand(1, 5), 40, p.potential);
+    else if (p.age >= 32) p.overall = clamp(p.overall - rand(1, 4), 40, 95);
   });
 
-  // 予算補充＆新市場生成
-  const freshMarket = createInitialDatabase();
-  gameState.faPlayers = freshMarket.faPlayers;
-  gameState.foreignPlayers = freshMarket.foreignPlayers;
-  gameState.draftProspects = freshMarket.draftProspects;
+  const fresh = createDatabaseFromBuiltin(gameState.rosterMode || 'real');
+  gameState.faPlayers = fresh.faPlayers;
+  gameState.foreignPlayers = fresh.foreignPlayers;
+  gameState.draftProspects = fresh.draftProspects;
 
   TEAMS_MASTER.forEach(t => {
     const st = gameState.teams[t.id];
@@ -2665,42 +2257,32 @@ function proceedToNextOffseason() {
     st.initialPower = evaluateTeamPower(t.id, gameState.players);
   });
 
-  addNews('11/01', '新オフシーズン開幕', `${gameState.year}年オフシーズンが開幕！新たなFA選手・外国人リストが更新されました。`);
-  saveGame();
-  updateTopbar();
-  switchTab('home');
+  addNews('11/01', '新オフシーズン開幕', `${gameState.year}年オフシーズンが開幕！`);
+  saveGame(); updateTopbar(); switchTab('home');
   showToast(`${gameState.year}年オフシーズンがスタートしました！`);
 }
 
-// ============================================================================
-// MODALS (選手詳細・JSONデータ入出力)
-// ============================================================================
-
+// ----------------------------------------------------------------------------
+// MODALS & STORAGE
+// ----------------------------------------------------------------------------
 function openPlayerModal(playerId, source = 'ROSTER') {
   const pool = source === 'FA' ? gameState.faPlayers : gameState.players;
   const p = pool.find(x => x.id === playerId);
   if (!p) return;
-
   const isPitcher = (p.pos === 'SP' || p.pos === 'RP');
   const bars = isPitcher ? [
     ['球速', `${p.stats.velocity} km/h`, Math.min(100, (p.stats.velocity - 125) * 2.5)],
-    ['制球力', p.stats.control, p.stats.control],
-    ['スタミナ', p.stats.stamina, p.stats.stamina],
-    ['変化球', p.stats.breaking, p.stats.breaking],
-    ['奪三振能力', p.stats.strikeout, p.stats.strikeout],
+    ['制球力', p.stats.control, p.stats.control], ['スタミナ', p.stats.stamina, p.stats.stamina],
+    ['変化球', p.stats.breaking, p.stats.breaking], ['奪三振能力', p.stats.strikeout, p.stats.strikeout],
     ['被本塁打抑制', p.stats.hrPrevent, p.stats.hrPrevent]
   ] : [
-    ['ミート', p.stats.contact, p.stats.contact],
-    ['パワー', p.stats.power, p.stats.power],
-    ['選球眼', p.stats.eye, p.stats.eye],
-    ['走力', p.stats.speed, p.stats.speed],
-    ['肩力', p.stats.arm, p.stats.arm],
-    ['守備力', p.stats.fielding, p.stats.fielding],
+    ['ミート', p.stats.contact, p.stats.contact], ['パワー', p.stats.power, p.stats.power],
+    ['選球眼', p.stats.eye, p.stats.eye], ['走力', p.stats.speed, p.stats.speed],
+    ['肩力', p.stats.arm, p.stats.arm], ['守備力', p.stats.fielding, p.stats.fielding],
     ['捕球力', p.stats.catching, p.stats.catching]
   ];
 
-  const panel = document.getElementById('modal-panel');
-  panel.innerHTML = `
+  document.getElementById('modal-panel').innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
       <div>
         <span class="badge badge-pos">${POS_NAMES[p.pos]}</span>
@@ -2709,7 +2291,6 @@ function openPlayerModal(playerId, source = 'ROSTER') {
       </div>
       <button class="btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
     </div>
-
     <div class="grid-3" style="margin-bottom:14px;">
       <div style="background:#0f172a; padding:10px; border-radius:8px;">
         <div style="font-size:0.72rem; color:var(--text-sub);">総合能力 / 将来性</div>
@@ -2726,9 +2307,7 @@ function openPlayerModal(playerId, source = 'ROSTER') {
         <div class="num" style="font-size:1.1rem; font-weight:800;">${p.popularity} / ${p.injuryRisk}%</div>
       </div>
     </div>
-
     <div style="background:#0f172a; padding:14px; border-radius:8px;">
-      <div style="font-size:0.82rem; font-weight:700; margin-bottom:10px;">詳細パラメータ</div>
       ${bars.map(([label, textVal, pct]) => `
         <div class="bar-row">
           <div class="bar-label-row">
@@ -2744,91 +2323,30 @@ function openPlayerModal(playerId, source = 'ROSTER') {
 }
 
 function openDataModal() {
-  const jsonStr = JSON.stringify(gameState, null, 2);
-  const panel = document.getElementById('modal-panel');
-  panel.innerHTML = `
+  document.getElementById('modal-panel').innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3>セーブデータ管理 ＆ JSONエクスポート/インポート</h3>
+      <h3>セーブデータ管理</h3>
       <button class="btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
     </div>
-    <p style="font-size:0.82rem; color:var(--text-sub); margin-bottom:12px;">
-      ゲームは行動ごとに自動保存（localStorage）されます。外部ファイルとしてバックアップしたり、カスタム作成したJSON選手データを読み込むことも可能です。
+    <p style="font-size:0.82rem; color:var(--text-sub); margin-bottom:14px;">
+      進行状況はブラウザ（localStorage）に自動保存されます。新しくやり直す場合は「球団選択・モード変更へ戻る」を押してください。
     </p>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-      <button class="btn-primary btn-sm" onclick="downloadSaveJson()">セーブJSONをダウンロード</button>
-      <button class="btn-secondary btn-sm" onclick="openImportModal()">JSONデータを貼り付けて読込</button>
-      <button class="btn-danger btn-sm" onclick="if(confirm('タイトル画面に戻りニューゲームを開始しますか？')){ location.reload(); }">球団選択画面へ戻る</button>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn-primary btn-sm" onclick="if(confirm('タイトル画面に戻りますか？（リアル所属／ランダムシャッフルの切替も可能です）')){ location.reload(); }">
+        球団選択・モード変更へ戻る
+      </button>
+      <button class="btn-danger btn-sm" onclick="if(confirm('保存されているセーブデータを消去しますか？')){ localStorage.removeItem('stove_league_gm_npb_v2'); location.reload(); }">
+        セーブデータを初期化
+      </button>
     </div>
-    <textarea readonly style="width:100%; height:180px; font-size:0.75rem; font-family:monospace;">${jsonStr.slice(0, 2000)}...</textarea>
   `;
   document.getElementById('modal-backdrop').classList.add('open');
 }
 
-function openImportModal() {
-  const panel = document.getElementById('modal-panel');
-  panel.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3>JSONデータ インポート（セーブデータ / カスタム選手一覧）</h3>
-      <button class="btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
-    </div>
-    <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:10px;">
-      エクスポートしたセーブJSON、または <code>{"players": [...]}</code> 形式の選手データJSONを貼り付けて読み込めます。
-    </p>
-    <textarea id="import-json-area" placeholder='{"players": [ ... ]}' style="width:100%; height:220px; font-family:monospace; font-size:0.8rem; margin-bottom:12px;"></textarea>
-    <button class="btn-primary" onclick="executeJsonImport()">データを読み込む</button>
-  `;
-  document.getElementById('modal-backdrop').classList.add('open');
-}
-
-function executeJsonImport() {
-  try {
-    const raw = document.getElementById('import-json-area').value;
-    const parsed = JSON.parse(raw);
-    if (parsed.userTeamId && parsed.teams && parsed.players) {
-      gameState = parsed;
-      saveGame();
-      closeModal();
-      launchApp();
-      showToast('セーブデータを復元しました！');
-    } else if (Array.isArray(parsed.players) && gameState) {
-      gameState.players = parsed.players;
-      saveGame();
-      closeModal();
-      updateTopbar();
-      renderCurrentTab();
-      showToast('カスタム選手データを一括更新しました！');
-    } else {
-      showToast('JSONフォーマットが正しくありません。');
-    }
-  } catch (e) {
-    showToast('JSONの解析に失敗しました: ' + e.message);
-  }
-}
-
-function downloadSaveJson() {
-  const blob = new Blob([JSON.stringify(gameState, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `stove_league_gm_${gameState.userTeamId}_${gameState.year}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function closeModal() {
-  document.getElementById('modal-backdrop').classList.remove('open');
-}
-
-function saveGame() {
-  try {
-    localStorage.setItem('stove_league_gm_save_v1', JSON.stringify(gameState));
-  } catch (e) {
-    console.warn('Save failed:', e);
-  }
-}
-
+function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
+function saveGame() { try { localStorage.setItem('stove_league_gm_npb_v2', JSON.stringify(gameState)); } catch (e) {} }
 function loadFromLocalStorage() {
-  const saved = localStorage.getItem('stove_league_gm_save_v1');
+  const saved = localStorage.getItem('stove_league_gm_npb_v2');
   if (!saved) return;
   gameState = JSON.parse(saved);
   tradeState.targetTeamId = TEAMS_MASTER.find(t => t.id !== gameState.userTeamId).id;
@@ -2836,10 +2354,7 @@ function loadFromLocalStorage() {
   showToast('前回のセーブデータから再開しました！');
 }
 
-// 初期起動
-window.addEventListener('DOMContentLoaded', () => {
-  renderTeamSelection();
-});
+window.addEventListener('DOMContentLoaded', renderTeamSelection);
 </script>
 </body>
 </html>
